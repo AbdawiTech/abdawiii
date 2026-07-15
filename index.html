@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة عبداوي للأبواب الإلكترونية - الرئيسية</title>
+    <style>
+        :root {
+            --brand-orange: #f39223;   
+            --brand-dark: #707275;     
+            --brand-light: #f8f9fa;    
+            --text-color: #2b2c2d;     
+        }
+ 
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+ 
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            color: var(--text-color);
+        }
+ 
+        header {
+            background-color: var(--brand-dark);
+            border-bottom: 4px solid var(--brand-orange);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+ 
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+ 
+        .logo-container img {
+            height: 50px; 
+            width: auto;
+            /* دمج اللوجو للتخلص من المربع الأبيض */
+            mix-blend-mode: multiply;
+            filter: contrast(1.3) brightness(1.05);
+        }
+ 
+        header h1 { margin: 0; font-size: 20px; }
+        header h1 span { color: var(--brand-orange); }
+        
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        
+        nav a { 
+            color: white; 
+            text-decoration: none; 
+            margin-right: 20px; 
+            font-weight: 600; 
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: var(--brand-orange); }
+ 
+        .hero {
+            background: linear-gradient(135deg, var(--brand-dark) 0%, #8a8c8f 100%);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            border-bottom: 4px solid var(--brand-orange);
+        }
+ 
+        .hero-logo {
+            max-width: 300px;
+            width: 100%;
+            height: auto;
+            margin-bottom: 25px;
+            /* دمج اللوجو الكبير للتخلص من الخلفية المربعة */
+            mix-blend-mode: multiply;
+            filter: contrast(1.3) brightness(1.05);
+        }
+ 
+        .hero h2 { 
+            font-size: 34px; 
+            margin-bottom: 15px; 
+            margin-top: 10px;
+            font-weight: 700;
+        }
+        
+        .hero p { 
+            font-size: 19px; 
+            color: #f5f5f5; 
+            margin-bottom: 35px; 
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .hero .btn-main {
+            background-color: var(--brand-orange);
+            color: white;
+            padding: 12px 40px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(243, 146, 35, 0.4);
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .hero .btn-main:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(243, 146, 35, 0.6);
+        }
+ 
+        .features-section {
+            padding: 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+ 
+        .features-section h3 {
+            font-size: 28px;
+            color: var(--brand-dark);
+            margin-bottom: 20px;
+        }
+ 
+        .features-section p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #555;
+        }
+ 
+        footer {
+            background-color: var(--brand-dark);
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 60px;
+            border-top: 5px solid var(--brand-orange);
+        }
+ 
+        .footer-phones {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffffff;
+            line-height: 1.8;
+        }
+        
+        .footer-phones a {
+            color: var(--brand-orange);
+            text-decoration: none;
+            margin: 0 5px;
+            display: inline-block;
+            transition: color 0.3s;
+        }
+ 
+        .footer-phones a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .footer-phones span.separator {
+            color: #ffffff;
+            margin: 0 10px;
+        }
+ 
+        /* 📱 شاشة التلفون والأجهزة المحمولة الصغير الذكية */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+                text-align: center;
+            }
+ 
+            .logo-container {
+                flex-direction: row;
+                justify-content: center;
+                width: 100%;
+            }
+ 
+            nav {
+                justify-content: center;
+                width: 100%;
+            }
+ 
+            nav a {
+                margin: 0 10px;
+                font-size: 15px;
+            }
+ 
+            .hero {
+                padding: 45px 15px;
+            }
+ 
+            .hero h2 {
+                font-size: 24px;
+            }
+ 
+            .hero p {
+                font-size: 16px;
+            }
+ 
+            .hero-logo {
+                max-width: 220px;
+            }
+ 
+            .hero .btn-main {
+                padding: 10px 28px;
+                font-size: 15px;
+            }
+ 
+            .features-section {
+                padding: 40px 15px;
+            }
+ 
+            .features-section h3 {
+                font-size: 22px;
+            }
+ 
+            .features-section p {
+                font-size: 15px;
+            }
+ 
+            .footer-phones {
+                font-size: 15px;
+            }
+            
+            .footer-phones a {
+                display: block;
+                margin: 5px 0;
+            }
+ 
+            .footer-phones span.separator {
+                display: none;
+            }
+        }
+ 
+        /* 📱 تحسينات إضافية للهواتف الصغيرة جداً (أقل من 400px) */
+        @media (max-width: 400px) {
+            header h1 {
+                font-size: 16px;
+            }
+ 
+            .logo-container img {
+                height: 38px;
+            }
+ 
+            .hero {
+                padding: 35px 12px;
+            }
+ 
+            .hero h2 {
+                font-size: 20px;
+            }
+ 
+            .hero p {
+                font-size: 14px;
+                margin-bottom: 22px;
+            }
+ 
+            .hero-logo {
+                max-width: 170px;
+                margin-bottom: 18px;
+            }
+ 
+            .hero .btn-main {
+                padding: 9px 22px;
+                font-size: 14px;
+            }
+ 
+            nav a {
+                margin: 0 8px;
+                font-size: 13px;
+            }
+ 
+            .features-section h3 {
+                font-size: 19px;
+            }
+ 
+            .features-section p {
+                font-size: 13.5px;
+            }
+ 
+            .footer-phones {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+ 
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="لوجو عبداوي" onerror="this.src='logo.png.jpg'; this.onerror=function(){this.src='logo.png.jpeg';}">
+            <h1><span>عبداوي</span> للأبواب الإلكترونية</h1>
+        </div>
+        <nav>
+            <a href="catalog.html">الكتالوج</a>
+            <a href="#contact">اتصل بنا</a>
+        </nav>
+    </header>
+ 
+    <section class="hero">
+        <img src="logo.png" alt="شركة عبداوي" class="hero-logo" onerror="this.src='logo.png.jpg'; this.onerror=function(){this.src='logo.png.jpeg';}">
+        <h2>أنظمة ومطورات الأبواب الأوتوماتيكية الذكية</h2>
+        <p>التميز والأمان في التحكم بمداخل ومخارج منشأتك بأحدث التقنيات العالمية.</p>
+        <a href="catalog.html" class="btn-main">تصفح الكتالوج </a>
+    </section>
+ 
+    <section class="features-section">
+        <h3>لماذا تختار شركة عبداوي؟</h3>
+        <p>نحن نلتزم بتقديم أفضل الحلول الذكية والمبتكرة في عالم الأبواب الإلكترونية والمطورات الذكية، مع توفير دعم فني متكامل وخدمات تركيب على أيدي أمهر المهندسين والفنيين لضمان أعلى مستويات الأمان والجودة لمنشأتك السكنية أو التجارية.</p>
+    </section>
+ 
+    <footer id="contact">
+        <p>شركة عبداوي للأبواب الإلكترونية © 2026</p>
+        <div class="footer-phones">
+            📞 للتواصل والإستفسار المباشر (واتساب / إتصال): <br>
+            <a href="https://wa.me/972598444640" target="_blank">0598444640</a>
+            <span class="separator">|</span>
+            <a href="tel:0535444640">0535444640</a>
+        </div>
+    </footer>
+ 
+</body>
+</html>
+ 

@@ -1,0 +1,2164 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تصفح الكتالوج - شركة عبداوي</title>
+    <style>
+        :root {
+            --brand-orange: #f39223;   
+            --brand-dark: #707275;     
+            --brand-light: #f8f9fa;    
+            --text-color: #2b2c2d;     
+        }
+ 
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+ 
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #fcfcfc;
+            color: var(--text-color);
+            -webkit-tap-highlight-color: transparent;
+        }
+ 
+        header {
+            background-color: var(--brand-dark);
+            border-bottom: 4px solid var(--brand-orange);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+ 
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+ 
+        .logo-container img {
+            height: 45px; 
+            width: auto;
+            mix-blend-mode: multiply;
+            filter: contrast(1.3) brightness(1.05);
+            object-fit: contain;
+            display: block;
+        }
+ 
+        header h1 { 
+            margin: 0; 
+            font-size: 20px; 
+            font-weight: 700;
+        }
+        header h1 span { color: var(--brand-orange); }
+        
+        .btn-back {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 6px 16px;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+ 
+        .btn-back:hover {
+            background-color: white;
+            color: var(--brand-dark);
+        }
+ 
+        .catalog-container {
+            padding: 25px 15px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+ 
+        .catalog-title { 
+            text-align: center; 
+            font-size: 26px; 
+            color: var(--brand-dark); 
+            margin-bottom: 35px; 
+            font-weight: 700;
+        }
+        .catalog-title::after {
+            content: ''; display: block; width: 50px; height: 4px; background-color: var(--brand-orange); margin: 8px auto; border-radius: 2px;
+        }
+ 
+        .category-section {
+            margin-bottom: 35px;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            border: 1px solid #f0f2f5;
+        }
+ 
+        .category-title {
+            font-size: 20px;
+            color: var(--brand-dark);
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #f0f2f5;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+        }
+ 
+        .category-title::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 18px;
+            background-color: var(--brand-orange);
+            border-radius: 3px;
+        }
+ 
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+ 
+        .product-card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            border: 1px solid #eef0f2;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+ 
+        .product-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+ 
+        .product-image {
+            width: 100%;
+            height: 260px; 
+            background-color: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #eef0f2;
+            padding: 12px;
+        }
+ 
+        .product-image img {
+            max-width: 95%;
+            max-height: 95%;
+            object-fit: contain;
+        }
+ 
+        .product-info {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+ 
+        .product-info h3 {
+            margin: 0 0 10px 0;
+            font-size: 17px;
+            color: var(--brand-dark);
+            line-height: 1.4;
+            font-weight: 700;
+        }
+ 
+        .click-hint {
+            font-size: 11px;
+            color: var(--brand-orange);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+ 
+        .product-details {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+            font-size: 13.5px;
+            color: #606266;
+            line-height: 1.6;
+        }
+ 
+        .product-details li {
+            margin-bottom: 6px;
+            display: flex;
+            align-items: flex-start;
+            gap: 4px;
+        }
+ 
+        .product-details li::before {
+            content: '•';
+            color: var(--brand-orange);
+            font-weight: bold;
+        }
+ 
+        .btn-order {
+            display: block;
+            text-align: center;
+            background-color: #25D366;
+            color: white;
+            padding: 11px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: auto;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+ 
+        .btn-order:hover {
+            background-color: #1ebd58;
+        }
+ 
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+ 
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+ 
+        .modal-content {
+            background-color: white;
+            width: 100%;
+            max-width: 650px;
+            max-height: 85vh;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            overflow-y: auto;
+            position: relative;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+ 
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+ 
+        .close-modal {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: #f0f2f5;
+            border: none;
+            font-size: 20px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            color: var(--brand-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+ 
+        .modal-title {
+            color: var(--brand-dark);
+            font-size: 19px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            border-bottom: 3px solid var(--brand-orange);
+            padding-bottom: 8px;
+            line-height: 1.4;
+            font-weight: 700;
+        }
+ 
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #eef0f2;
+            border-radius: 8px;
+        }
+ 
+        .tech-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            min-width: 450px;
+        }
+ 
+        .tech-table th, .tech-table td {
+            border: none;
+            border-bottom: 1px solid #eef0f2;
+            padding: 10px;
+            text-align: right;
+        }
+ 
+        .tech-table th {
+            background-color: var(--brand-dark);
+            color: white;
+            font-weight: 600;
+        }
+ 
+        .tech-table tr:last-child td { border-bottom: none; }
+        .tech-table tr:nth-child(even) { background-color: #f9fbfd; }
+ 
+        .modal-features-list {
+            padding-right: 18px;
+            line-height: 1.7;
+            font-size: 14px;
+            margin: 0;
+        }
+ 
+        .modal-features-list li { margin-bottom: 8px; }
+ 
+        footer {
+            background-color: var(--brand-dark);
+            color: white;
+            text-align: center;
+            padding: 20px 15px;
+            margin-top: 40px;
+            border-top: 5px solid var(--brand-orange);
+            font-size: 13px;
+        }
+ 
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+                text-align: center;
+            }
+ 
+            .logo-container {
+                flex-direction: row;
+                justify-content: center;
+                width: 100%;
+            }
+ 
+            .btn-back {
+                padding: 6px 14px;
+                font-size: 13px;
+            }
+ 
+            .catalog-container {
+                padding: 20px 10px;
+            }
+ 
+            .catalog-title {
+                font-size: 22px;
+            }
+ 
+            .category-section {
+                padding: 15px;
+            }
+ 
+            .category-title {
+                font-size: 18px;
+            }
+        }
+ 
+        @media (min-width: 576px) {
+            header { padding: 15px 30px; }
+            header h1 { font-size: 22px; }
+            .btn-back { padding: 8px 20px; font-size: 14px; }
+            .catalog-container { padding: 40px 20px; }
+            .catalog-title { font-size: 30px; }
+            .category-section { padding: 30px; border-radius: 16px; }
+            .category-title { font-size: 22px; }
+            .product-info h3 { font-size: 18px; }
+            .modal-overlay { align-items: center; }
+            .modal-content { border-radius: 16px; padding: 30px; }
+            .modal-title { font-size: 22px; }
+        }
+ 
+        /* 📱 تحسينات خاصة للهواتف الصغيرة جداً (أقل من 576px) */
+        @media (max-width: 575px) {
+            .products-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+ 
+            .product-card {
+                border-radius: 8px;
+            }
+ 
+            .product-image {
+                height: 110px;
+                padding: 6px;
+            }
+ 
+            .product-info {
+                padding: 8px;
+            }
+ 
+            .product-info h3 {
+                font-size: 12.5px;
+                margin: 0 0 6px 0;
+                line-height: 1.3;
+            }
+ 
+            .click-hint {
+                font-size: 9px;
+                margin-bottom: 5px;
+            }
+ 
+            .product-details {
+                font-size: 11px;
+                margin: 0 0 8px 0;
+            }
+ 
+            .product-details li {
+                margin-bottom: 3px;
+            }
+ 
+            .btn-order {
+                padding: 6px 4px;
+                font-size: 11px;
+                border-radius: 6px;
+            }
+ 
+            .category-title {
+                font-size: 15px;
+            }
+ 
+            .catalog-title {
+                font-size: 18px;
+                margin-bottom: 20px;
+            }
+ 
+            .category-section {
+                padding: 10px;
+                margin-bottom: 20px;
+                border-radius: 10px;
+            }
+ 
+            header h1 {
+                font-size: 16px;
+            }
+ 
+            .logo-container img {
+                height: 36px;
+            }
+        }
+ 
+        /* تحسين عام: منع تمدد الصور والأزرار على الشاشات المتوسطة بين 576 و 768 */
+        @media (min-width: 576px) and (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .product-image {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+ 
+    <header>
+        <div class="logo-container">
+            <img src="logo.png" alt="عبداوي" onerror="this.src='logo.png.jpg'; this.onerror=function(){this.src='logo.png.jpeg';}">
+            <h1><span>عبداوي</span> للأبواب الإلكترونية</h1>
+        </div>
+        <a href="index.html" class="btn-back">العودة للرئيسية</a>
+    </header>
+ 
+    <main class="catalog-container">
+        <h2 class="catalog-title">تصفح الكتالوج</h2>
+        
+        <!-- القسم الأول: مطورات سحاب -->
+        <section class="category-section">
+            <h3 class="category-title">مطورات سحاب</h3>
+            <div class="products-grid">
+                
+                <div class="product-card" onclick="openDetails(1)">
+                    <div class="product-image"><img src="motor1.jpeg" alt="AG FUTURE"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>مطور الأبواب السحابة AG FUTURE (إيطالي)</h3>
+                        <ul class="product-details">
+                            <li><strong>الاستخدام:</strong> الأبواب السكنية والمجمعات المشتركة الكبيرة.</li>
+                            <li><strong>الأوزان:</strong> يتحمل أوزان سحب من 800 كجم حتى 1600 كجم.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20مطور%20الأبواب%20السحابة%20AG%20FUTURE%20الإيطالي" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(2)">
+                    <div class="product-image"><img src="motor2.jpeg" alt="AT PLUS 2500"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>مطور الأبواب السحابة الثقيلة AT PLUS 2500 (إيطالي)</h3>
+                        <ul class="product-details">
+                            <li><strong>الاستخدام:</strong> الأبواب الضخمة والمنشآت الصناعية الكبيرة.</li>
+                            <li><strong>الأبعاد والأوزان:</strong> قوة سحب بوابات تصل حتى 2500 كجم.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20مطور%20الأبواب%20الثقيلة%20AT%20PLUS%202500" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(3)">
+                    <div class="product-image"><img src="motor3.jpeg" alt="SIMPLY 230"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>مطور البوابات السحابة SIMPLY 230 (إيطالي)</h3>
+                        <ul class="product-details">
+                            <li><strong>الاستخدام:</strong> البوابات السحاب السكنية الخفيفة والمتوسطة.</li>
+                            <li><strong>الأوزان المدعومة:</strong> ممتاز لسحب أوزان بوابات تصل حتى 600 كجم.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20مطور%20الأبواب%20السحابة%20SIMPLY%20230" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(4)">
+                    <div class="product-image"><img src="motor4.jpeg" alt="AG BASIC 400"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>مطور البوابات السحابة AG BASIC 400 (إيطالي)</h3>
+                        <ul class="product-details">
+                            <li><strong>الاستخدام:</strong> البوابات السكنية الخفيفة والفلل الصغيرة.</li>
+                            <li><strong>الأوزان المدعومة:</strong> مصمم لسحب أوزان بوابات حتى 400 كجم.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20مطور%20الأبواب%20السحابة%20AG%20BASIC%20400" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+            </div>
+        </section>
+ 
+        <!-- القسم الثاني: مطورات دفات -->
+        <section class="category-section">
+            <h3 class="category-title">مطورات دفات (جكات)</h3>
+            <div class="products-grid">
+                
+                <div class="product-card" onclick="openDetails(5)">
+                    <div class="product-image"><img src="swing1.jpeg" alt="مطور 400"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>مطور الدفات الذراعي 400 (إيطالي)</h3>
+                        <ul class="product-details">
+                            <li><strong>الاستخدام:</strong> مناسب لعرض الدفة الواحدة الأكبر من 2 متر.</li>
+                            <li><strong>المحتويات:</strong> يشمل 2 مطور للدفات، عيون سحرية إيطالية، لوحة تحكم، و2 ريموت.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20مطور%20الدفات%20400%20الإيطالي" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(6)">
+                    <div class="product-image"><img src="swing2.jpeg" alt="مطور Ph"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>مطور الدفات الهيدروليكي المتميز Ph. (ضغط زيت)</h3>
+                        <ul class="product-details">
+                            <li><strong>الاستخدام:</strong> يعمل بضغط زيت قوي جداً للتحمل الشاق.</li>
+                            <li><strong>الأبعاد والأوزان:</strong> مصمم للدفات حتى وزن 500 كجم ولأطوال تصل لـ 6 أمتار.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20مطور%20الدفات%20الهيدروليكي%20Ph%20دراونج" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(7)">
+                    <div class="product-image"><img src="swing3.jpeg" alt="مطور PM1-SC"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>مطور الدفات الذراعي VDS 24v (إيطالي)</h3>
+                        <ul class="product-details">
+                            <li><strong>الاستخدام:</strong> الأبواب السكنية والمجمعات المشتركة.</li>
+                            <li><strong>القدرة:</strong> متوفر بنظامين؛ 230V للتشغيل شبه المكثف، و24V للتشغيل الشاق.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20مطور%20الدفات%20VDS%20PM1-SC" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+<!-- كرت مطور الدفات الذراعي Titan 300 للأبواب الصغيرة -->
+<div class="product-card" onclick="openDetails(47)">
+    <div class="product-image">
+        <img src="titan-300-swing-gate.jpeg" alt="مطور الدفات الذراعي Titan 300 الاكسجين">
+    </div>
+    <div class="product-info">
+        <h3>مطور الدفات الذراعي Titan 300 - إيطالي (للأبواب الصغيرة)</h3>
+        <span class="click-hint">🔍 اضغط للتفاصيل</span>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20مطور%20الدفات%20الذراعي%20Titan%20300%20الإيطالي" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+ 
+            </div>
+        </section>
+ 
+        <!-- القسم الثالث: مطورات أبواب رول -->
+        <section class="category-section">
+            <h3 class="category-title">مطورات أبواب رول </h3>
+            <div class="products-grid">
+                
+                <div class="product-card" onclick="openDetails(8)">
+                    <div class="product-image"><img src="roll1.jpeg" alt="ACM ROLL SINGLE"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>مطور أبواب رول ACM ROLL (محرك فردي إيطالي)</h3>
+                        <ul class="product-details">
+                            <li><strong>الاستخدام:</strong> بوابات السحاب الحصيرة للمحلات والأكشاك التجارية.</li>
+                            <li><strong>أوزان الرفع:</strong> متوفر بقدرات رفع من 150 كجم حتى 170 كجم.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20مطور%20أبواب%20الرول%20ACM%20الفردي%20الإيطالي" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(9)">
+                    <div class="product-image"><img src="roll2.jpeg" alt="ACM ROLL TWIN"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>مطور أبواب رول ACM ROLL - 2M (محرك مزدوج إيطالي)</h3>
+                        <ul class="product-details">
+                            <li><strong>الاستخدام:</strong> الأبواب الضخمة، المخازن والمستودعات التجارية الكبيرة.</li>
+                            <li><strong>قوة الرفع:</strong> محرك مزدوج جبار يرفع أوزان تصل حتى 300 كجم.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20مطور%20أبواب%20الرول%20ACM%20المزدوج%202M" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ <div class="product-card" onclick="openDetails(44)">
+    <div class="product-image"><img src="garage-door-opener.jpeg" alt="موتور رفع أبواب أمريكية كراج"></div>
+    <div class="product-info">
+        <h3>موتور رفع الأبواب الأمريكية (سقيفة) - قوة 1000N / 1200N</h3>
+        <span class="click-hint">🔍 اضغط لعرض التفاصيل</span>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20موتور%20الرفع%20للأبواب%20الأمريكية%20بقوة%201000%20أو%201200%20نيوتن" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+            </div>
+        </section>
+ 
+        <!-- القسم الرابع: المحاسيم -->
+        <section class="category-section">
+            <h3 class="category-title">المحاسيم (الحواجز الإلكترونية للمواقف)</h3>
+            <div class="products-grid">
+                
+                <div class="product-card" onclick="openDetails(10)">
+                    <div class="product-image"><img src="barrier1.jpeg" alt="BS-206 Barrier"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>حاجز بوابات مواقف السيارات الذكي BS-206</h3>
+                        <ul class="product-details">
+                            <li><strong>طول السهم:</strong> يدعم سهم مرن وحركي يصل طوله إلى 6 أمتار.</li>
+                            <li><strong>الاستخدام:</strong> تنظيم المداخل والمخارج للمواقف العامة والخاصة.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20محسوم%20بوابات%20المواقف%20BS-206" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(11)">
+                    <div class="product-image"><img src="barrier2.jpeg" alt="LED Barrier"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>حاجز المواقف الإلكتروني المتطور المزود بإضاءة LED</h3>
+                        <ul class="product-details">
+                            <li><strong>الأمان:</strong> هيكل وعصا مزودان بشريط LED ضوئي للتنبيه.</li>
+                            <li><strong>طول السهم:</strong> سهم مميز بطول يصل إلى 5 أمتار للمنشآت الراقية.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20محسوم%20المواقف%20المتطور%20المزود%20بإضاءة%20LED" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(12)">
+                    <div class="product-image"><img src="barrier3.jpeg" alt="Mini Gate Barrier"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>محسوم صغير ذكي ومدمج (BGB-MINI)</h3>
+                        <ul class="product-details">
+                            <li><strong>طول الذراع:</strong> ذراع مخصص وعملي بطول 2 متر ثابت.</li>
+                            <li><strong>الاستخدام:</strong> لمداخل الدراجات، والمساحات الضيقة والمواقف المحدودة.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20المحسوم%20الصغير%20الذكي%20BGB-MINI%20بذراع%202%20متر" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <!-- ============================================= -->
+<!--          كرت بوابة سحاب كنزولي معلقة          -->
+<!-- ============================================= -->
+<div class="product-card">
+    <div class="product-image">
+        <!-- اسم الصورة الخاص بالبوابة الكنزولية داخل الكود -->
+        <img src="WhatsApp Image 2026-07-14 at 16.20.13.jpeg" alt="بوابة سحاب كنزولي">
+    </div>
+    <div class="product-info">
+        <h3>بوابة سحاب كنزولي أمنية (Cantilever Sliding Gate)</h3>
+        <ul class="product-details" style="list-style: none; padding: 0; margin: 10px 0; direction: rtl;">
+            <li><strong>الأبعاد والمدى:</strong> تبدأ أطوالها من 1 متر وتصل حتى 16 متر لتغطية كافة المداخل.</li>
+            <li><strong>المميزات:</strong> نظام معلق بالكامل (كنزولي) يعمل بسلاسة دون الحاجة لسكّة أرضية، مما يمنع تراكم الأتربة ويضمن مروراً آمناً للمركبات الثقيلة.</li>
+        </ul>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20البوابة%20السحابة%20الكنزولية%20من%201%20إلى%2016%20متر" class="btn-order" target="_blank">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+            </div>
+        </section>
+ 
+        <!-- القسم الخامس: إكسسوارات ومصدات حماية المواقف -->
+        <section class="category-section">
+            <h3 class="category-title">إكسسوارات ومصدات حماية المواقف</h3>
+            <div class="products-grid">
+                
+                <div class="product-card" onclick="openDetails(13)">
+                    <div class="product-image"><img src="parking1.jpeg" alt="قفل مواقف يدوي"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>قفل حجز المواقف الشخصية الميكانيكي (يدوي)</h3>
+                        <ul class="product-details">
+                            <li><strong>الاستخدام:</strong> حجز الموقف الخاص بالشركات أو الفلل ومنع الوقوف العشوائي.</li>
+                            <li><strong>طريقة العمل:</strong> يرفع يدوياً ويقفل بمفتاح ميكانيكي صلب ضد السرقة.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20قفل%20المواقف%20اليدوي%20الميكانيكي" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(14)">
+                    <div class="product-image"><img src="parking2.jpeg" alt="مصد سيارات مطاطي"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>مصد عجلات السيارات المطاطي عالي التحمل</h3>
+                        <ul class="product-details">
+                            <li><strong>الوظيفة:</strong> حماية الجدران والسيارات من الارتطام أثناء الاصطفاف.</li>
+                            <li><strong>الخامة:</strong> مطاط معاد تدويره عالي الكثافة ومقاوم للأوزان الثقيلة.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20مصد%20عجلات%20السيارات%20المطاطي" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(15)">
+                    <div class="product-image"><img src="parking3.jpeg" alt="عامود حماية دائرية"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>أعمدة الحماية والمصدات الحديدية الثابتة (Bollards)</h3>
+                        <ul class="product-details">
+                            <li><strong>الاستخدام:</strong> حماية المداخل الزجاجية، الواجهات، وماكينات الصراف الآلي.</li>
+                            <li><strong>التصميم:</strong> عمود فولاذي صلب مطلي مقاوم للصدأ مع شريط عاكس ليلي.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20أعمدة%20الحماية%20الحديدية%20الثابتة" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(16)">
+                    <div class="product-image"><img src="parking4.jpeg" alt="قفل مواقف ذكي ريموت"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>قفل حجز المواقف الذكي الإلكتروني (ريموت كنترول)</h3>
+                        <ul class="product-details">
+                            <li><strong>التحكم:</strong> فتح وإغلاق تلقائي مريح عبر جهاز الريموت دون الحاجة للنزول من السيارة.</li>
+                            <li><strong>الأمان:</strong> مزود بنظام إنذار صوتي في حال محاولة دفعه بالقوة.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20قفل%20المواقف%20الذكية%20بالريموت" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(17)">
+                    <div class="product-image"><img src="parking5.jpeg" alt="عامود حماية مربع"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>عمود حماية مربع فسفوري عالي الوضوح</h3>
+                        <ul class="product-details">
+                            <li><strong>الرؤية:</strong> تصميم مخطط باللونين الأصفر والأسود لتنبيه السائقين بوضوح تام.</li>
+                            <li><strong>التثبيت:</strong> قاعدة رباعية المسامير شديدة الثبات على الإسفلت أو الخرسانة.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20عمود%20الحماية%20المربع%20الفسفوري" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+<div class="product-card">
+    <div class="product-image">
+        <img src="WhatsApp Image 2026-07-14 at 16.24.42.jpeg" alt="مطب مسامير شوكية لضبط الدخول">
+    </div>
+    <div class="product-info">
+        <h3>مطب مسامير شوكية ذكي (مانع دخول اتجاه واحد)</h3>
+        <ul class="product-details" style="list-style: none; padding: 0; margin: 10px 0; direction: rtl;">
+            <li><strong>الاستخدام:</strong> تنظيم السير في المجمعات والمواقف ومنع دخول المركبات بالاتجاه المعاكس.</li>
+            <li><strong>الميزة:</strong> مسامير فولاذية متينة تنخفض مع اتجاه السير المسموح وتثقب الإطارات في الاتجاه المخالف.</li>
+        </ul>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20مطب%20المسامير%20الشوكية%20مانع%20الدخول" class="btn-order" target="_blank">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card" onclick="openDetails(60)">
+    <div class="product-image">
+        <img src="WhatsApp Image 2026-07-15 at 11.14.13.jpeg" alt="عمود مواقف مرن فسفوري">
+    </div>
+    <div class="product-info">
+        <h3>عمود يلاستك مقوى لتحديد الحد  (برتقالي/أبيض)</h3>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20عمود%20المواقف%20المرن%20الفسفوري" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card" onclick="openDetails(70)">
+    <div class="product-image">
+        <img src="WhatsApp Image 2026-07-15 at 11.13.46.jpeg" alt="عمود مواقف حديدي صلب">
+    </div>
+    <div class="product-info">
+        <h3>عمود حماية المواقف الحديدي الصلب (أصفر/أسود)</h3>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20عمود%20المواقف%20الحديدي%20الصلب" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+<div class="product-card" onclick="openDetails(71)">
+    <div class="product-image">
+        <img src="WhatsApp Image 2026-07-15 at 11.16.22.jpeg" alt="نهاية مطب صناعي مطاطي">
+    </div>
+    <div class="product-info">
+        <h3> مطب صناعي مطاطي ذو متانة عالية</h3>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20نهاية%20المطب%20الصناعي%20المطاطي" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+            </div>
+        </section>
+ 
+        <!-- القسم السادس: أنظمة التحكم الذكي -->
+        <section class="category-section">
+            <h3 class="category-title">أنظمة أتصال</h3>
+            <div class="products-grid">
+                
+                <div class="product-card" onclick="openDetails(18)">
+                    <div class="product-image"><img src="pal1.jpeg" alt="جهاز WiBee"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>نظام التحكم الذكي الخلوي WiBee (3 مستخدمين)</h3>
+                        <ul class="product-details">
+                            <li><strong>السعة:</strong> يدعم حتى 3 مستخدمين (باشتراك سنوي).</li>
+                            <li><strong>الشبكة:</strong> اتصال فائق السرعة عبر تقنيات الجيل الرابع والخامس 4G / 5G.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20نظام%20التحكم%20الخلوي%20WiBee%20لـ%203%20مستخدمين" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(19)">
+                    <div class="product-image"><img src="pal2.jpeg" alt="جهاز SPIDER - 50"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>نظام التحكم الخلوي الذكي SPIDER - 50 (50 مستخدم)</h3>
+                        <ul class="product-details">
+                            <li><strong>السعة:</strong> يدعم حتى 50 مستخدماً (باشتراك سنوي).</li>
+                            <li><strong>الشبكة:</strong> اتصال فائق السرعة عبر تقنيات الجيل الرابع والخامس 4G / 5G.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20نظام%20التحكم%20الخلوي%20SPIDER%2050" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(20)">
+                    <div class="product-image"><img src="pal3.jpeg" alt="جهاز SPIDER - i"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>نظام إدارة البوابات السحابي المتقدم SPIDER - i (مفتوح المستخدمين)</h3>
+                        <ul class="product-details">
+                            <li><strong>السعة:</strong> سعة مستخدمين مفتوحة وغير محدودة (باشتراك سنوي).</li>
+                            <li><strong>الشبكة:</strong> اتصال فائق السرعة عبر تقنيات الجيل الرابع والخامس 4G / 5G.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20النظام%20السحابي%20المتقدم%20SPIDER%20i%20عدد%20مفتوح" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+            </div>
+        </section>
+ 
+        <!-- القسم السابع: الإكسسوارات الميكانيكية والكهربائية (القسم الجديد) -->
+        <section class="category-section">
+            <h3 class="category-title">الإكسسوارات الميكانيكية والكهربائية</h3>
+            <div class="products-grid">
+                
+                <div class="product-card" onclick="openDetails(21)">
+                    <div class="product-image"><img src="accessory1.jpeg" alt="القفل العمودي الذكي"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>القفل الكهربائي العمودي الذكي VDS-VL (إيطالي)</h3>
+                        <ul class="product-details">
+                            <li><strong>الجهد:</strong> يعمل بنظام نبضة كهربائية بجهد 12 فولت تيار متردد/مستمر.</li>
+                            <li><strong>الأمان:</strong> حماية قصوى للبوابات المزدوجة ويأتي مع 3 مفاتيح ميكانيكية.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20القفل%20الكهربائي%20العمودي%20VDS-VL" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(22)">
+                    <div class="product-image"><img src="accessory2.jpeg" alt="قفل أفقي مركزي"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>قفل كهربائي مركزي أفقي متكامل ELT/ELC (إيطالي)</h3>
+                        <ul class="product-details">
+                            <li><strong>التحكم:</strong> مزود باسطوانة نحاسية خارجية وزر ضغط ميكانيكي داخلي.</li>
+                            <li><strong>الاستخدام:</strong> مثالي للبوابات الذراعية (الدفات) لضمان إغلاق محكم ضد الرياح.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20القفل%20الكهربائي%20المركزي%20الأفقي%20ELT" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(23)">
+                    <div class="product-image"><img src="accessory3.jpeg" alt="قفل مسطح أوتوماتيكي"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>قفل أوتوماتيكي مسطح مدمج عالي الكفاءة (Booster Type)</h3>
+                        <ul class="product-details">
+                            <li><strong>التقنية:</strong> متوافق مع كروت زيادة النبضة الكهربائية (Booster Plus).</li>
+                            <li><strong>الخامة:</strong> هيكل مغطى بطبقة مقاومة للعوامل الجوية والصدمات المباشرة.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20القفل%20الأوتوماتيكي%20المسطح%20المدمج" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+<div class="product-card">
+    <div class="product-image">
+        <img src="WhatsApp Image 2026-07-14 at 16.21.40.jpeg" alt="زرفيل كهربائي إيطالي إيسيو">
+    </div>
+    <div class="product-info">
+        <h3>قفل زرفيل كهربائي ISEO (إيطالي)</h3>
+        <ul class="product-details" style="list-style: none; padding: 0; margin: 10px 0; direction: rtl;">
+            <li><strong>الصناعة:</strong> إيطالي أصلي عالي الجودة والمتانة.</li>
+            <li><strong>الاستخدام:</strong> حماية وأمان فائق للأبواب الخارجية وبوابات السحاب.</li>
+        </ul>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20زرفيل%20كهربائي%20إيطالي%20إيسيو%20ISEO" class="btn-order" target="_blank">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card" onclick="openDetails(72)">
+    <div class="product-image">
+        <img src="WhatsApp Image 2026-07-15 at 11.17.07.jpeg" alt="استوب أرضي لباب الدفات">
+    </div>
+    <div class="product-info">
+        <h3>استوب أرضي معدني متين لباب الدفات (مصد بوابات)</h3>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20الاستوب%20الأرضي%20لباب%20الدفات" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+                <div class="product-card" onclick="openDetails(24)">
+                    <div class="product-image"><img src="accessory4.jpeg" alt="عين سحرية TECH2"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>عيون سحرية حائطية للحماية TECH2 (إيطالي)</h3>
+                        <ul class="product-details">
+                            <li><strong>الاستخدام:</strong> أزواج حماية أمان للبوابات ضد الاصطدام.</li>
+                            <li><strong>المدى:</strong> مدى كشف يصل حتى 15 متراً.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20عيون%20سحرية%20TECH2" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(25)">
+                    <div class="product-image"><img src="accessory5.jpeg" alt="عين سحرية مع فلاش FL"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>عيون سحرية مدرعة مع لمبة فلاش FL (إيطالي)</h3>
+                        <ul class="product-details">
+                            <li><strong>الاستخدام:</strong> حماية إضافية مع إشارة ضوئية تحذيرية مدمجة.</li>
+                            <li><strong>المدى:</strong> مدى كشف يصل حتى 12 متراً.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20عيون%20سحرية%20FL%20مع%20فلاش" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ <div class="product-card" onclick="openDetails(34)">
+    <div class="product-image"><img src="nice-photocell.jpeg" alt="عيون سحرية مع عاكس من شركة نايس"></div>
+    <div class="product-info">
+        <h3>عيون سحرية مع عاكس أصلي (Nice الإيطالية)</h3>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20العيون%20السحرية%20مع%20العاكس%20من%20شركة%20نايس%20الإيطالية" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+ 
+<div class="product-card" onclick="openDetails(35)">
+    <div class="product-image"><img src="orange-photocell.jpeg" alt="عين سحرية برتقالية مع عاكس"></div>
+    <div class="product-info">
+        <h3>عين سحرية برتقالية مع عاكس (حساس أمان للبوابات)</h3>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20العين%20السحرية%20البرتقالية%20مع%20العاكس" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+ 
+<!-- كرت عيون سحرية تعمل على البطارية -->
+<div class="product-card" onclick="openDetails(36)">
+    <div class="product-image"><img src="battery-photocell.jpeg" alt="عيون سحرية تعمل على البطارية"></div>
+    <div class="product-info">
+        <h3>عيون سحرية لاسلكية تعمل بالبطارية للبوابات</h3>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20العيون%20السحرية%20اللاسلكية%20التي%20تعمل%20بالبطارية" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card" onclick="openDetails(37)">
+    <div class="product-image"><img src="rotating-battery-photocell.jpeg" alt="عيون سحرية تعمل بالبطارية وتدور 180 درجة"></div>
+    <div class="product-info">
+        <h3>عيون سحرية لاسلكية بالبطارية قابلة للتدوير 180°</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20العيون%20السحرية%20اللاسلكية%20بالبطارية%20التي%20تلتف%20180%20درجة" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+ 
+<div class="product-card" onclick="openDetails(40)">
+    <div class="product-image"><img src="classic-rotating-photocell.jpeg" alt="عيون سحرية بالبطارية وتدور 180 درجة"></div>
+    <div class="product-info">
+        <h3>عيون سحرية لاسلكية بالبطارية تلتف 180° (تصميم كلاسيكي)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20العيون%20السحرية%20اللاسلكية%20بالبطارية%20الدوارة%20180%20درجة%20الكلاسيكية" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+ 
+<div class="product-card" onclick="openDetails(41)">
+    <div class="product-image"><img src="wired-reflector-photocell.jpeg" alt="عين سحرية مع عاكس وكابل"></div>
+    <div class="product-info">
+        <h3>عين سحرية أمنية مع عاكس (تشمل كابل التوصيل)</h3>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20العين%20السحرية%20مع%20العاكس%20والكابل" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+                <div class="product-card" onclick="openDetails(26)">
+                    <div class="product-image"><img src="accessory6.jpeg" alt="مجموعة عاكسات وحماية"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>مجموعة عاكسات وأغطية حماية العيون السحرية</h3>
+                        <ul class="product-details">
+                            <li><strong>المحتويات:</strong> مرآة عاكسة، كاتاديوتر مربع، وأغطية حماية مضادة للأمطار.</li>
+                            <li><strong>الاستخدام:</strong> إكسسوارات داعمة لتركيب وحماية أنظمة الأمان الضوئية.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20مجموعة%20عاكسات%20وحماية%20العيون%20السحرية" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(27)">
+                    <div class="product-image"><img src="accessory7.jpeg" alt="لمبة فلاش WAVE LED"></div>
+                    <div class="product-info">
+                        <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                        <h3>لمبة إشارة فلاش LED واف WAVE LED (إيطالي)</h3>
+                        <ul class="product-details">
+                            <li><strong>الاستخدام:</strong> إشارة ضوئية تحذيرية لحالة البوابة (مفتوح/مغلق).</li>
+                            <li><strong>الجهد:</strong> تعمل على أجهزة 12/24/230 فولت مع أنماط وميض متعددة.</li>
+                        </ul>
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20لمبة%20الفلاش%20WAVE%20LED" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <!-- كرت فلشير صغير لجميع الاستخدامات (عرض مباشر بدون تفاصيل) -->
+<div class="product-card"onclick="openDetails(32)">
+    <div class="product-image"><img src="mini-flasher.jpeg" alt="فلشير صغير لجميع الاستخدامات"></div>
+    <div class="product-info">
+        <h3>مصباح إشارة تحذيري (فلشير صغير) متعدد الاستخدامات مع هوائي</h3>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20الفلشير%20الصغير%20التحذيري%20متعدد%20الاستخدامات" class="btn-order" target="_blank">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+ 
+<div class="product-card" onclick="openDetails(33)">
+    <div class="product-image"><img src="gate-flasher.jpeg" alt="فلشير لجميع البوابات"></div>
+    <div class="product-info">
+        <h3>مصباح إشارة تحذيري (فلشير) لجميع أنواع البوابات</h3>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20مصباح%20الإشارة%20التحذيري%20(الفلشير)%20لجميع%20البوابات" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+ 
+                <!-- كرت جك الزيت الجديد -->
+                <div class="product-card" onclick="openDetails(28)">
+                    <div class="product-image"><img src="door-closer.jpeg" alt="جك زيت هيدروليكي للباب"></div>
+                    <div class="product-info">
+                        <h3>جك زيت هيدروليكي للأبواب (جميع الأحجام)</h3>
+                    
+                        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20جك%20الزيت%20الهيدروليكي%20للأبواب%20بجميع%20أحجامه" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+                    </div>
+                </div>
+ 
+                <div class="product-card" onclick="openDetails(29)">
+    <div class="product-image"><img src="electric-strike.jpeg" alt="زرفيل إلكتروني للباب"></div>
+    <div class="product-info">
+        <h3>مقابل كهربائي / زرفيل إلكتروني للأبواب (درفة أو مدخل)</h3>
+       
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20المقابل%20الكهربائي%20(الزرفيل%20الإلكتروني)%20للأبواب" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card" onclick="openDetails(30)">
+    <div class="product-image"><img src="spring-closer.jpeg" alt="جك باب زنبركي ميكانيكي"></div>
+    <div class="product-info">
+        <h3>جك / دفاش باب زنبركي ميكانيكي (سستة مع ذراع)</h3>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20جك%20الباب%20الزنبركي%20الميكانيكي%20ذو%20الذراع" class="btn-order" target="_blank">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+<div class="product-card" onclick="openDetails(31)">
+    <div class="product-image"><img src="hidden-closer.jpeg" alt="جك باب هيدروليكي مع ذراع مخفي"></div>
+    <div class="product-info">
+        <h3>جك / دفاش باب هيدروليكي مميز مع ذراع مخفي</h3>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20جك%20الباب%20الهيدروليكي%20المميز%20ذو%20الذراع%20المخفي" class="btn-order" target="_blank">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+ 
+<div class="product-card" onclick="openDetails(38)">
+    <div class="product-image"><img src="gate-control.jpeg" alt="كنترول استقبال لباب دفة"></div>
+    <div class="product-info">
+        <h3>لوحة تحكم استقبال (كنترول) لباب الدرفة مع ريموتات</h3>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20كنترول%20الاستقبال%20لباب%20الدرفة" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+<div class="product-card" onclick="openDetails(39)">
+    <div class="product-image"><img src="door-contact.jpeg" alt="كونتاكت نحاسي لنقل التيار للباب"></div>
+    <div class="product-info">
+        <h3>كونتاكت نحاسي (ملامسات كهربائية) لباب الدرفة</h3>
+       
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20الكونتاكت%20النحاسي%20لنقل%20التيار%20للباب" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+ 
+<div class="product-card" onclick="openDetails(42)">
+    <div class="product-image"><img src="limit-switch-lovato.jpeg" alt="ليمت سويتش بكرة لوفاتو"></div>
+    <div class="product-info">
+        <h3>مفتاح نهاية مسار (Limit Switch) بكرة - Lovato إيطالي</h3>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20مفتاح%20نهاية%20المسار%20الليميت%20سويتش%20من%20شركة%20لوفاتو" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+<div class="product-card" onclick="openDetails(43)">
+    <div class="product-image"><img src="magnetic-lock.jpeg" alt="قفل مغناطيسي للأبواب الإلكترونية"></div>
+    <div class="product-info">
+        <h3>قفل مغناطيسي كهرومغناطيسي للأبواب (Couns)</h3>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20القفل%20المغناطيسي%20للأبواب%20من%20ماركة%20Couns" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="pal-wintec-keypad.jpeg" alt="لوحة تحكم دخول ستانلس ستيل Pal Wintec">
+    </div>
+    <div class="product-info">
+        <h3>جهاز تحكم بالدخول ستانلس ستيل مضيء - Pal Wintec</h3>
+        
+        <p style="font-size: 14px; color: #555; line-height: 1.6; margin: 10px 0; text-align: right;">
+            • هيكل متين من الستانلس ستيل المقاوم للكسر وعوامل الطقس.<br>
+            • أزرار مضيئة LED باللون الأزرق للاستخدام الليلي.<br>
+            • 3 طرق للدخول الآمن: كود سري، بطاقات، وشرائح تقريبية.
+        </p>
+ 
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20جهاز%20التحكم%20بالدخول%20Wintec" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="pal-wintec-keypad.jpeg" alt="لوحة تحكم دخول ستانلس ستيل Pal Wintec">
+    </div>
+    <div class="product-info">
+        <h3>جهاز تحكم بالدخول ستانلس ستيل مضيء - Pal Wintec</h3>
+        
+        <p style="font-size: 14px; color: #555; line-height: 1.6; margin: 10px 0; text-align: right;">
+            • <b>جودة عالية:</b> هيكل فخم ومتين من الستانلس ستيل المقاوم للكسر وعوامل الطقس.<br>
+            • <b>إضاءة LED:</b> أزرار رقمية مضيئة باللون الأزرق لتسهيل الاستخدام في الأماكن المظلمة وليلاً.<br>
+            • <b>أمان متعدد:</b> يدعم الدخول عبر الكود السري، البطاقات الذكية، والميداليات التقريبية (Cheep).
+        </p>
+ 
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20جهاز%20التحكم%20بالدخول%20Wintec" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="black-plastic-keypad.jpeg" alt="جهاز تحكم بالدخول بلاستيك أسود عادي">
+    </div>
+    <div class="product-info">
+        <h3>جهاز تحكم بالدخول اقتصادي - بلاستيك أسود عادي</h3>
+        
+        <p style="font-size: 14px; color: #555; line-height: 1.6; margin: 10px 0; text-align: right;">
+            • <b>عملي واقتصادي:</b> هيكل خارجي مصنوع من البلاستيك المتين خفيف الوزن.<br>
+            • <b>تصميم كلاسيكي:</b> أزرار واضحة بدون إضاءة LED داخلية لتوفير استهلاك الطاقة بشكل ممتاز.<br>
+            • <b>طرق الدخول:</b> يدعم الدخول الآمن عن طريق الكود السري أو البطاقات الممغنطة والشيبس.
+        </p>
+ 
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20جهاز%20التحكم%20بالدخول%20البلاستيك%20الأسود%20العادي" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="stainless-steel-keypad.jpeg" alt="جهاز تحكم بالدخول ستانلس ستيل ضد الكسر">
+    </div>
+    <div class="product-info">
+        <h3>جهاز تحكم بالدخول - ستانلس ستيل ضد الكسر</h3>
+        
+        <p style="font-size: 14px; color: #555; line-height: 1.6; margin: 10px 0; text-align: right;">
+            • <b>حماية فائقة:</b> هيكل معدني طولي قوي مصنوع من الستانلس ستيل المقاوم للتخريب والكسر.<br>
+            • <b>تصميم عملي:</b> أزرار معدنية بارزة ومقاومة للظروف الجوية الصعبة وعوامل الطقس الخارجية.<br>
+            • <b>طرق الدخول:</b> نظام أمان عالي يدعم الفتح عن طريق الكود السري، البطاقات، أو الشيبس.
+        </p>
+ 
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20جهاز%20التحكم%20بالدخول%20الستانلس%20ستيل%20ضد%20الكسر" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<!-- كرت قفل كود سري ميكانيكي حديد ثقيل -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="mechanical-key-lock.jpeg" alt="قفل كود سري ميكانيكي Borg Locks">
+    </div>
+    <div class="product-info">
+        <h3>قفل كود سري ميكانيكي حديد ثقيل - Borg Locks</h3>
+        
+        <!-- تفاصيل المنتج مدمجة مباشرة واختصار مميزاته -->
+        <p style="font-size: 14px; color: #555; line-height: 1.6; margin: 10px 0; text-align: right;">
+            • <b>بدون كهرباء أو بطاريات:</b> نظام ميكانيكي هندسي بالكامل يعمل بكفاءة تامة تحت أي ظرف وبدون أي تمديدات.<br>
+            • <b>صناعة حديد ثقيل:</b> هيكل معدني فائق الصلابة ومقاوم للكسر والتخريب وعوامل الطقس الصعبة.<br>
+            • <b>تحكم آمن وسهل:</b> أزرار ميكانيكية متينة لتعيين الرمز السري مع مقبض دوار سلس وقوي ومقاوم للاحتكاك.
+        </p>
+ 
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20القفل%20الميكانيكي%20بالكود%20السري%20Borg%20Locks" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="rfid-keypad-reader.jpeg" alt="قارئ كود سري وبطاقات ذكية">
+    </div>
+    <div class="product-info">
+        <h3>جهاز تحكم وقارئ دخول - كود سري وبطاقات</h3>
+        
+        <p style="font-size: 14px; color: #555; line-height: 1.6; margin: 10px 0; text-align: right;">
+            • <b>تحكم مزدوج وآمن:</b> يدعم الدخول الذكي والسريع عبر تمرير البطاقات الممغنطة أو إدخال الكود السري.<br>
+            • <b>إضاءة خلفية مميزة:</b> لوحة مفاتيح رقمية واضحة ومضاءة لسهولة إدخال الرموز ليلاً وفي الظلام.<br>
+            • <b>تصميم متين وعملي:</b> هيكل خارجي فخم يحمي المكونات الداخلية ومناسب جداً للمداخل السكنية والتجارية.
+        </p>
+ 
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20جهاز%20التحكم%20بالدخول%20بالتشفير%20والبطاقة" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<!-- كرت كبسة خروج معدنية من الداخل -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="metal-exit-button.jpeg" alt="كبسة خروج معدنية لفتح الباب من الداخل">
+    </div>
+    <div class="product-info">
+        <h3>زر وكبسة خروج معدنية فخمة للباب من الداخل</h3>
+        
+        <!-- تفاصيل المنتج مدمجة مباشرة واختصار مميزاته -->
+        <p style="font-size: 14px; color: #555; line-height: 1.6; margin: 10px 0; text-align: right;">
+            • <b>عملية وسهلة الاستخدام:</b> زر ضغط ميكانيكي سريع الاستجابة ومخصص لفتح الأقفال الإلكترونية والمغناطيسية من الداخل.<br>
+            • <b>مظهر أنيق ومتين:</b> هيكل معدني متين ومقاوم للصدأ مع رموز توضيحية واضحة لليد والباب.<br>
+            • <b>سهلة التركيب:</b> تصميم طولي نحيف وممتاز يناسب التثبيت على الجدران أو الإطارات الضيقة بجانب الأبواب.
+        </p>
+ 
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20كبسة%20الخروج%20المعدنية%20من%20الداخل" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<!-- كرت خزنة مفاتيح خارجية حديد صلب -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="key-safe-box.jpeg" alt="خزنة مفاتيح جدارية حديد صلب">
+    </div>
+    <div class="product-info">
+        <h3>خزنة مفاتيح جدارية ذكية - حديد صلب مقاوم للتخريب</h3>
+        
+        <!-- تفاصيل المنتج مدمجة مباشرة واختصار مميزاته -->
+        <p style="font-size: 14px; color: #555; line-height: 1.6; margin: 10px 0; text-align: right;">
+            • <b>أمان فائق:</b> هيكل حديدي سميك ومتين جداً مصمم خصيصاً لمقاومة محاولات الكسر والتخريب وعوامل الطقس الصعبة.<br>
+            • <b>بدون كهرباء أو بطارية:</b> قفل ميكانيكي هندسي بالكامل يعمل عن طريق تعيين كود سري خاص بأزرار ضغط واضحة.<br>
+            • <b>متعددة الاستخدامات:</b> مثالية لتثبيتها عند مداخل الشقق، المكاتب، الشاليهات، والـ Airbnb لمشاركة المفاتيح آلياً وبأمان كامل.
+        </p>
+ 
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20خزنة%20المفاتيح%20الحديدية%20بالكود%20السري" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<!-- كرت خزنة مفاتيح جدارية ببكرات رقمية -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="combination-key-safe.jpeg" alt="خزنة مفاتيح جدارية برمز سري دوار">
+    </div>
+    <div class="product-info">
+        <h3>خزنة مفاتيح جدارية - رمز سري دوار (4 أرقام)</h3>
+        
+        <!-- تفاصيل المنتج مدمجة مباشرة واختصار مميزاته -->
+        <p style="font-size: 14px; color: #555; line-height: 1.6; margin: 10px 0; text-align: right;">
+            • <b>رمز سري دوار:</b> يعتمد آلية قفل ميكانيكية متينة من 4 خانات رقمية قابلة للتغيير والضبط بسهولة.<br>
+            • <b>عملية ولا تحتاج لطاقة:</b> تعمل بشكل ميكانيكي كامل ومستمر دون الحاجة لبطاريات أو تمديدات كهربائية.<br>
+            • <b>حفظ آمن:</b> هيكل معدني متين ومثالي لتثبيته خارج شقق الـ Airbnb، الفلل، والشاليهات لحفظ مفاتيح الطوارئ والضيوف.
+        </p>
+ 
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20خزنة%20المفاتيح%20برمز%20الأرقام%20الدوار" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="WhatsApp Image 2026-07-15 at 12.03.03.jpeg" alt="خزنة مفاتيح جدارية">
+    </div>
+    <div class="product-info" style="direction: rtl; text-align: right;">
+        <h3 style="margin-bottom: 10px; font-weight: bold; color: #333;">خزنة مفاتيح جدارية بآلية قفل برمز سري دوار</h3>
+        
+        <p style="font-size: 14px; color: #555; line-height: 1.6; margin: 0 0 15px 0;">
+            خزنة جدارية معدنية صلبة ومقاومة للصدأ وعوامل الطقس، مصممة لحفظ المفاتيح الاحتياطية بشكل آمن خارج المنزل أو المكتب. تعمل بآلية قفل ميكانيكية برمز سري دوار مكون من 4 أرقام يسهل تعيينه وتغييره بأمان تام وبدون الحاجة لبطاريات.
+        </p>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20خزنة%20المفاتيح%20الجدارية" class="btn-order" target="_blank">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+ 
+ 
+<!-- كرت ريليه مع تايمر -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="relay-timer-module.jpeg" alt="ريليه مع تايمر">
+    </div>
+    <div class="product-info">
+        <h3>ريليه ذكي مع تايمر رقمي (Relay Timer Module)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20الريليه%20مع%20تايمر" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="four-channel-smart-relay.jpeg" alt="لوحة ريليه ذكي 4 خطوط">
+    </div>
+    <div class="product-info">
+        <h3>ريليه ذكي مع تايمر رقمي (Relay Timer Module)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20لوحة%20الريليه%20الذكية%204%20مخارج" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="blue-relay-timer.jpeg" alt="ريليه ذكي مع تايمر رقمي">
+    </div>
+    <div class="product-info">
+        <h3>ريليه ذكي مع تايمر رقمي (Relay Timer Module)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20الريليه%20الأزرق%20مع%20تايمر" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="analogue-relay-timer.jpeg" alt="ريليه تماثلي مع تايمر">
+    </div>
+    <div class="product-info">
+        <h3>ريليه ذكي مع تايمر تماثلي (Relay Timer Module)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20الريليه%20التماثلي%20مع%20تايمر%20يدوي" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<!-- كرت قارئ بطاقات خارجي ذكي -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="rfid-card-reader.jpeg" alt="قارئ بطاقات ذكية خارجي RFID">
+    </div>
+    <div class="product-info">
+        <h3>قارئ بطاقات وميداليات ذكية خارجي (RFID Card Reader)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20قارئ%20البطاقات%20الخارجي%20RFID" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="glass-door-safety-sensor.jpeg" alt="حساس أمان للباب الزجاجي">
+    </div>
+    <div class="product-info">
+        <h3>عين أمان وحساس للأبواب الزجاجية الأوتوماتيكية (Safety Photocell)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20عين%20الأمان%20للأبواب%20الزجاجية" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="rfid-key-fob.jpeg" alt="شيب فتح الأبواب الذكية">
+    </div>
+    <div class="product-info">
+        <h3>شيب ذكي لفتح الأبواب (RFID Chip)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20ميداليات%20الشيب%20الذكية" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="rfid-access-card.jpeg" alt="بطاقة دخول ذكية">
+    </div>
+    <div class="product-info">
+        <h3>بطاقة دخول ذكية للأقفال الإلكترونية (RFID Access Card)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20بطاقات%20الدخول%20الذكية%20RFID" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="reinforced-plastic-gear-rack.jpeg" alt="مسننات بلاستيك مقواة بالحديد">
+    </div>
+    <div class="product-info">
+        <h3>مسننات بلاستيك مقواة بالحديد داخلياً للأبواب السحاب (Nylon Steel-Reinforced Gear Racks)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20المسننات%20البلاستيك%20المقواة%20بالحديد%20للأبواب%20السحاب" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="steel-gear-rack.jpeg" alt="مسنن حديد للأبواب السحاب">
+    </div>
+    <div class="product-info">
+        <h3>مسنن حديد صلب للأبواب السحاب (Steel Gear Rack)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20المسننات%20الحديد%20الصلبة%20للأبواب%20السحاب" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<!-- ============================================= -->
+<!--         كرت مسار (مسلول) أرضي لباب سحاب       -->
+<!-- ============================================= -->
+<div class="product-card">
+    <div class="product-image">
+        <!-- اسم الصورة الخاص بالمسار الأرضي داخل الكود -->
+        <img src="WhatsApp Image 2026-07-14 at 16.29.06.jpeg" alt="مسار أرضي لباب سحاب">
+    </div>
+    <div class="product-info">
+        <h3>مسار (مسلول) أرضي مجلفن للأبواب السحابة</h3>
+        <ul class="product-details" style="list-style: none; padding: 0; margin: 10px 0; direction: rtl;">
+            <li><strong>المادة:</strong> حديد مجلفن سميك ومتين مقاوم للصدأ، يتحمل الأوزان الثقيلة ومرور السيارات.</li>
+            <li><strong>الاستخدام:</strong> لتوجيه حركة عجلات الباب السحاب على الأرض بشكل مستقيم وآمن تماماً.</li>
+        </ul>
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20المسار%20الأرضي%20المجلفن%20للباب%20السحاب" class="btn-order" target="_blank">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+<!-- كرت حساس أمان باللمس للأبواب -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="touch-safety-sensor.jpeg" alt="حساس أمان باللمس">
+    </div>
+    <div class="product-info">
+        <h3>حساس أمان باللمس للأبواب الأوتوماتيكية (Touch Safety Sensor)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20حساس%20الأمان%20باللمس%20للأبواب" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+        </div>
+ 
+        </section>
+ 
+<section class="category-section">
+    <h3 class="category-title" style="display: flex; align-items: center; justify-content: flex-start; gap: 10px; direction: rtl; border: none; padding: 0; margin-bottom: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #4a5568;">
+        <span style="width: 5px; height: 18px; background-color: #ff8c00; border-radius: 50px; display: inline-block; transform: translateY(1px);"></span>
+        ريموتات وأجهزة التحكم عن بعد
+    </h3>
+    
+    <div class="products-grid" style="direction: rtl;">
+      
+    
+    
+    
+ 
+ 
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="wireless-rf-receiver.jpeg" alt="مستقبل ريسفير ريموت لاسلكي">
+    </div>
+    <div class="product-info">
+        <h3>جهاز استقبال ريسفير ريموت لاسلكي (Wireless RF Receiver with Remotes)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20مستقبل%20الريموت%20اللاسلكي" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="smart-receiver-10m.jpeg" alt="جهاز ريسفير استقبال ذكي">
+    </div>
+    <div class="product-info">
+        <h3>جهاز ريسفير استقبال إشارة ذكي (مدى لقط 7-10 متر)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20جهاز%20الريسفير%20الذكي%20مدى%2010%20متر" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<!-- كرت ريموت كينج جيتس -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="king-gates-remote.jpeg" alt="ريموت كينج جيتس">
+    </div>
+    <div class="product-info">
+        <h3>ريموت تحكم ذكي كينج جيتس (King Gates Remote Control)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20ريموت%20كينج%20جيتس%20King%20Gates" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+ 
+<!-- كرت ريموت BFT -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="bft-remote.jpeg" alt="ريموت بي اف تي BFT">
+    </div>
+    <div class="product-info">
+        <h3>ريموت تحكم ذكي بي اف تي (BFT Remote Control)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20ريموت%20بي%20اف%20تي%20BFT" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<!-- كرت ريموت KEY -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="key-automation-remote.jpeg" alt="ريموت كي KEY">
+    </div>
+    <div class="product-info">
+        <h3>ريموت تحكم ذكي  (KEY Automation Remote Control)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20ريموت%20كي%20KEY" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+ 
+<!-- كرت ريموت غطاء سحاب معدني -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="sliding-cover-remote.jpeg" alt="ريموت غطاء سحاب معدني">
+    </div>
+    <div class="product-info">
+        <h3>ريموت تحكم ذكي بغطاء سحاب معدني (Sliding Cover Remote)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20الريموت%20ذو%20الغطاء%20السحاب%20المعدني" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<!-- كرت ريموت تحكم -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="roman-numerals-remote.jpeg" alt="ريموت تحكم">
+    </div>
+    <div class="product-info">
+        <h3>ريموت تحكم (Remote Control)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20ريموت%20التحكم" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<!-- كرت ريموت تحكم -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="black-remote-control.jpeg" alt="ريموت تحكم">
+    </div>
+    <div class="product-info">
+        <h3>ريموت تحكم (Remote Control)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20ريموت%20التحكم%20الأسود" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<!-- كرت ريموت تحكم -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="two-button-remote.jpeg" alt="ريموت تحكم">
+    </div>
+    <div class="product-info">
+        <h3>ريموت تحكم (Remote Control)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20ريموت%20التحكم%20بزرين" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<!-- كرت ريموت تحكم -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="four-button-black-remote.jpeg" alt="ريموت تحكم">
+    </div>
+    <div class="product-info">
+        <h3>ريموت تحكم (Remote Control)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20ريموت%20التحكم%20الأسود%20رباعي%20الأزرار" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+ 
+<!-- كرت ريموت تحكم -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="silver-oval-remote.jpeg" alt="ريموت تحكم">
+    </div>
+    <div class="product-info">
+        <h3>ريموت تحكم (Remote Control)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20ريموت%20التحكم%20الفضي%20البيضاوي" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+ 
+<!-- كرت ريموت تحكم -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="blue-four-button-remote.jpeg" alt="ريموت تحكم">
+    </div>
+    <div class="product-info">
+        <h3>ريموت تحكم (Remote Control)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20ريموت%20التحكم%20الأزرق" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<!-- كرت ريموت تحكم -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="oxygen-remote-control.jpeg" alt="ريموت تحكم">
+    </div>
+    <div class="product-info">
+        <h3>ريموت تحكم (Remote Control)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20ريموت%20التحكم%20الأبيض%20أكسجين" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<!-- كرت ريموت تحكم -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="antenna-roman-remote.jpeg" alt="ريموت تحكم">
+    </div>
+    <div class="product-info">
+        <h3>ريموت تحكم (Remote Control)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20ريموت%20التحكم%20ذو%20الأنتين%20والأرقام%20الرومانية" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+<!-- كرت ريموت تحكم -->
+<div class="product-card">
+    <div class="product-image">
+        <img src="vds-remote.jpeg" alt="ريموت تحكم">
+    </div>
+    <div class="product-info">
+        <h3>ريموت تحكم (Remote Control)</h3>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20ريموت%20التحكم%20VDS%20ذو%20الأزرار%20البرتقالية" class="btn-order" target="_blank">💬 استفسار واتساب</a>
+    </div>
+</div>
+ 
+ 
+            </div>
+ 
+        </section>
+<!-- ============================================= -->
+<!--         قسم لوحات التحكم والأنظمة الذكية       -->
+<!-- ============================================= -->
+<section class="category-section">
+    <h3 class="category-title" style="display: flex; align-items: center; justify-content: flex-start; gap: 8px; direction: rtl; border: none; padding: 0; margin-bottom: 20px;">
+        <span style="width: 6px; height: 22px; background-color: #ff8c00; border-radius: 4px; display: inline-block;"></span>
+        لوحات التحكم والأنظمة الذكية
+    </h3>
+    
+    <div class="products-grid" style="direction: rtl;">
+ 
+        <!-- كرت لوحة تحكم VDS AT7070 -->
+        <!-- قمنا بتحديد الرقم 5 لفتح تفاصيل هذه اللوحة -->
+        <div class="product-card" onclick="openDetails(5)">
+            <div class="product-image">
+                <img src="WhatsApp Image 2026-07-13 at 15.38.22.jpeg" alt="لوحة تحكم VDS AT7070">
+            </div>
+            <div class="product-info">
+                <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                <h3>لوحة تحكم ذكية VDS AT7070 (إيطالي 24V)</h3>
+                <ul class="product-details">
+                    <li><strong>الموديل:</strong> AT7070</li>
+                    <li><strong>الجهد:</strong> 24VCC (تيار مستمر)</li>
+                </ul>
+                <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20لوحة%20التحكم%20الإيطالية%20VDS%20AT7070" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+            </div>
+        </div>
+ 
+        <!-- كرت لوحة تحكم VDS EURO 230 M1 -->
+        <!-- قمنا بتحديد الرقم 6 لفتح تفاصيل هذه اللوحة -->
+        <div class="product-card" onclick="openDetails(6)">
+            <div class="product-image">
+                <img src="WhatsApp Image 2026-07-13 at 15.32.46.jpeg" alt="لوحة تحكم VDS EURO 230 M1">
+            </div>
+            <div class="product-info">
+                <div class="click-hint">🔍 اضغط لعرض التفاصيل الكاملة والجدول الفني</div>
+                <h3>لوحة تحكم ذكية VDS EURO 230 M1 (إيطالي 230V)</h3>
+                <ul class="product-details">
+                    <li><strong>الموديل:</strong> EURO 230 M1</li>
+                    <li><strong>الجهد:</strong> 230VAC (تيار متردد)</li>
+                </ul>
+                <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20لوحة%20التحكم%20الإيطالية%20VDS%20EURO%20230%20M1" class="btn-order" target="_blank" onclick="event.stopPropagation();">💬 استفسار عبر الواتساب</a>
+            </div>
+        </div>
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="WhatsApp Image 2026-07-15 at 12.02.07.jpeg" alt="لوحة محسوم">
+    </div>
+    <div class="product-info" style="direction: rtl; text-align: right;">
+        <h3 style="margin-bottom: 10px; font-weight: bold; color: #333;">لوحة محسوم وتشغيل البوابات الإلكترونية الذكية</h3>
+        
+        <p style="font-size: 14px; color: #555; line-height: 1.6; margin: 0 0 15px 0;">
+            لوحة تحكم إلكترونية ذكية متوافقة مع أنظمة المحاسيم وبوابات المواقف والأبواب الأوتوماتيكية. تتميز باستقرار عالي في معالجة الإشارات، وتدعم توصيل الحساسات الأرضية، الخلايا الضوئية (الفوتوسيل)، وأجهزة التحكم لضمان فتح وإغلاق آمن ودقيق للبوابات.
+        </p>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20لوحة%20المحسوم" class="btn-order" target="_blank">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="WhatsApp Image 2026-07-15 at 11.58.21.jpeg" alt="لوحة تحكم أبواب دفات Swing Gate Control Board">
+    </div>
+    <div class="product-info" style="direction: rtl; text-align: right; padding: 15px;">
+        <h3 style="margin-bottom: 10px; font-weight: bold; color: #333; font-size: 16px;">لوحة تحكم إلكترونية ذكية لأبواب الدفات (Swing Gate Motor)</h3>
+        
+        <ul style="font-size: 14px; color: #555; line-height: 1.6; margin: 0 0 15px 15px; padding: 0; list-style-type: disc;">
+            <li>لوحة مركزية متطورة مصممة لتشغيل والتحكم في محركات أبواب الدفات ذات الذراعين (Double Swing).</li>
+            <li>تتميز ببرمجة ذكية لضبط سرعة الفتح والإغلاق، وقوة الدفع، ووقت الغلق الأوتوماتيكي بدقة عالية.</li>
+            <li>تدعم توصيل الخلايا الضوئية (Photocells) ومفاتيح الطوارئ لضمان أقصى درجات الأمان عند التشغيل.</li>
+            <li>مزودة بمستقبل ريموت كنترول مدمج، وتوفر استجابة سريعة وموثوقة لعمليات الفتح المتكررة.</li>
+        </ul>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20لوحة%20تحكم%20بوابات%20الدفات" class="btn-order" target="_blank" style="display: block; text-align: center; background-color: #25D366; color: white; padding: 10px; border-radius: 5px; text-decoration: none; font-weight: bold;">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="WhatsApp Image 2026-07-15 at 11.14.58.jpeg" alt="لوحة تحكم ذكية للبوابات">
+    </div>
+    <div class="product-info" style="direction: rtl; text-align: right; padding: 15px;">
+        <h3 style="margin-bottom: 10px; font-weight: bold; color: #333; font-size: 16px;">لوحة تحكم ومستقبل إلكتروني ذكي للبوابات</h3>
+        
+        <p style="font-size: 14px; color: #555; line-height: 1.6; margin: 0 0 15px 0;">
+            لوحة إلكترونية متطورة مخصصة للتحكم في تشغيل وتنظيم حركة البوابات الأوتوماتيكية والمحاسيم. تدعم الربط المباشر مع الحساسات الأرضية والخلايا الضوئية (الفوتوسيل) لتأمين المركبات أثناء المرور، بالإضافة إلى استقبال إشارات الريموت كنترول بكفاءة عالية واستقرار تام في مختلف الظروف الجوية.
+        </p>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20لوحة%20التحكم%20الإلكترونية" class="btn-order" target="_blank" style="display: block; text-align: center; background-color: #25D366; color: white; padding: 10px; border-radius: 5px; text-decoration: none; font-weight: bold;">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+ 
+<div class="product-card">
+    <div class="product-image">
+        <img src="WhatsApp Image 2026-07-15 at 10.49.18.jpeg" alt="لوحة تحكم بوابات سحاب Sliding Gate Board">
+    </div>
+    <div class="product-info" style="direction: rtl; text-align: right; padding: 15px;">
+        <h3 style="margin-bottom: 10px; font-weight: bold; color: #333; font-size: 16px;">لوحة تحكم إلكترونية ذكية للبوابات السحاب (Sliding Gate)</h3>
+        
+        <p style="font-size: 14px; color: #555; line-height: 1.6; margin: 0 0 15px 0;">
+            لوحة تحكم احترافية ومتكاملة مخصصة لتشغيل وإدارة بوابات السحاب الكهربائية ومحركات السلايدنج. مجهزة بمحول طاقة عالي الكفاءة وأزرار برمجة مدمجة لتحديد مسار الحركة بدقة، مع دعم كامل لتوصيل حساسات الخلايا الضوئية (Photocells) ومفاتيح نهاية الشوط لضمان تشغيل سلس وآمن للمركبات والمشاة.
+        </p>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20لوحة%20بوابات%20السحاب" class="btn-order" target="_blank" style="display: block; text-align: center; background-color: #25D366; color: white; padding: 10px; border-radius: 5px; text-decoration: none; font-weight: bold;">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+
+<div class="product-card">
+    <div class="product-image">
+        <img src="WhatsApp Image 2026-07-14 at 16.15.15.jpeg" alt="لوحة سحاب VDS فائقة السرعة">
+    </div>
+    <div class="product-info" style="direction: rtl; text-align: right; padding: 15px;">
+        <h3 style="margin-bottom: 10px; font-weight: bold; color: #333; font-size: 16px;">لوحة تحكم VDS الإيطالية فائقة السرعة للبوابات السحاب الضخمة (فوق 15 متر)</h3>
+        
+        <p style="font-size: 14px; color: #555; line-height: 1.6; margin: 0 0 15px 0;">
+            لوحة تحكم إلكترونية ذكية واحترافية من شركة <strong>VDS</strong> الإيطالية، مصممة خصيصاً لتشغيل بوابات السحاب العملاقة التي يتعدى طولها 15 متراً وبسرعة فائقة. مجهزة بمشتت حراري متطور ومكثف طاقة ضخم للتحمل المستمر والعمل الشاق، مع نظام برمجة دقيق يضمن لك تحكماً آمناً وسلساً في الفتح والإغلاق فائق السرعة، ومزودة بشاشة رقمية مدمجة لتسهيل عملية الضبط والمعايرة وتوصيل الحساسات.
+        </p>
+        
+        <a href="https://wa.me/972598444640?text=أرغب%20في%20الاستفسار%20عن%20لوحة%20بوابات%20السحاب%20العملاقة%20VDS" class="btn-order" target="_blank" style="display: block; text-align: center; background-color: #25D366; color: white; padding: 10px; border-radius: 5px; text-decoration: none; font-weight: bold;">💬 استفسار عبر الواتساب</a>
+    </div>
+</div>
+
+ 
+ 
+    </div>
+</section>
+ 
+ 
+ 
+ 
+ 
+    </main>
+ 
+    <div class="modal-overlay" id="techModal" onclick="closeDetails()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="close-modal" onclick="closeDetails()">×</button>
+            <div id="modalDataContainer"></div>
+        </div>
+    </div>
+ 
+    <footer>
+        <p>شركة عبداوي للأبواب الإلكترونية ©️ 2026</p>
+    </footer>
+ 
+    <script>
+        const catalogDatabase = {
+            1: {
+                title: "مطور الأبواب السحابة AG FUTURE (صناعة إيطالية)",
+                features: ["مثالي للأبواب السكنية والمجمعات المشتركة الكبيرة ذات الحركة المستمرة.","هيكل متين مصنوع من الألمونيوم المصبوب المقاوم للعوامل الجوية.","التروس الميكانيكية مغمورة بالكامل في حمام زيت لضمان أداء فائق الصمت وأقصى درجة حماية من التآكل.","نظام أمان متطور جداً مضاد للسحق (Anti-squashing system) لحماية تامة للأفراد والمركبات."],
+                table: [{ param: "أوزان السحب المدعومة", value: "من 800 كجم وتصل إلى 1600 كجم" },{ param: "نوع التروس والميكانيكا", value: "مغمورة بالكامل في حمام زيت (IN OIL BATH)" },{ param: "بلد المنشأ والجودة", value: "إيطالي نخب أول عالي الجودة" }]
+            },
+            2: {
+                title: "مطور الأبواب السحابة الثقيلة AT PLUS 2500 (إيطالي)",
+                features: ["مصمم خصيصاً للمنشآت الصناعية والمجمعات الضخمة والعمل الشاق.","تروس داخلية فولاذية منقوعة بحمام زيت بالكامل لضمان التبريد الدائم.","لوحة تحكم ذكية مزودة بنظام إبطاء الحركة عند الأطراف لحماية البوابة من الارتطام والكسر."],
+                table: [{ param: "جهد التغذية", value: "230VAC / 380V" },{ param: "أقصى وزن للدفة", value: "2500 KG" },{ param: "سرعة الحركة", value: "9.6 متر / دقيقة" },{ param: "دورة التشغيل", value: "مكثف وشاق جداً 90% (INTENSIVE)" },{ param: "درجة الحماية الخارجية", value: "IP44" }]
+            },
+            3: {
+                title: "مطور البوابات السحابة SIMPLY 230 (إيطالي)",
+                features: ["مثالي جداً للبوابات السكنية والفلل الخاصة.","تروس داخلية محمية ومزيتة بشحم الليثيوم المقاوم للأكسدة والصدأ والرطوبة.","محرك كهربائي عالي الأداء مع نظام تحكم إلكتروني بالملفات."],
+                table: [{ param: "جهد التغذية", value: "230VAC" },{ param: "أقصى وزن للبوابة", value: "600 KG" },{ param: "سرعة الحركة", value: "10 متر / دقيقة" },{ param: "دورة التشغيل", value: "شبه مكثف 50%" },{ param: "درجة حماية الغلاف", value: "IP44" }]
+            },
+            4: {
+                title: "مطور البوابات السحابة AG BASIC 400 (إيطالي)",
+                features: ["مصمم للأبواب السكنية الصغيرة وبوابات الفلل السريعة والخفيفة.","هيكل ألمونيوم مصبوب مع تروس داخلية من الفولاذ المشحم بليثيوم عالي الجودة.","نظام تشغيل صامت وناعم تماماً لحماية البيئة السكنية الهادئة."],
+                table: [{ param: "جهد التغذية", value: "230VAC" },{ param: "أقصى وزن مدعوم", value: "400 KG" },{ param: "سرعة دوران المحرك", value: "1400 RPM" },{ param: "درجة الحماية الخارجية", value: "IP44" }]
+            },
+            5: {
+                title: "مطور الدفات الذراعي 400 (Titan / الاكسجين)",
+                features: ["مناسب تماماً لفتح وعرض الدفة الواحدة الأكبر من 2 متر بنظام انسيابي.","النوعية: إيطالي أصلي مكفول (Titan / اكسجين).","يشمل طاقم متكامل: 2 مطور ذراعي لكل دفة، عيون سحرية إيطالية للحماية، لوازح تثبيت، 2 ريموت تحكم عن بعد، ولوحة إلكترونية ذكية."],
+                table: [{ param: "الملاءمة وهيكل الباب", value: "مناسب للدفات المزدوجة والفردية" },{ param: "بلد المنشأ والماركة", value: "إيطالي النخب الأول" },{ param: "مشتملات النظام", value: "2 ذراع محرك + عيون سحرية + لوحة تحكم + 2 ريموت" },{ param: "الكفالة والضمان", value: "كفالة شاملة لمدة سنة كاملة" }]
+            },
+            6: {
+                title: "مطور الدفات الهيدروليكي Ph. (دراونج - Ph390 VDS)",
+                features: ["يعمل بنظام ضغط زيت ميكانيكي قوي جداً وهيدروليكي فائق التحمل المباشر.","النوعية والماركة: إيطالي معتمد ومصنف عالمياً من شركة VDS المرموقة.","يمتاز بإمكانية تركيبه وتطبيقه للدفات الكبيرة جداً والضخمة.","أداء مستقر جداً وهادئ تماماً في أصعب الظروف المناخية."],
+                table: [{ param: "جهد التغذية", value: "230 VAC" },{ param: "أقصى وزن للدفة", value: "500 KG" },{ param: "أقصى طول مدعوم", value: "6 أمتار إجمالاً" },{ param: "سرعة دوران المحرك", value: "1400 RPM" },{ param: "درجة الحماية والغطاء", value: "IP55 (مقاومة عالية للأتربة والماء)" }]
+            },
+            7: {
+                title: "مطور الدفات الذراعي VDS PM1-SC (صناعة إيطالية)",
+                features: ["هيكل متين من الألمونيوم المصبوب مع عمود دوران فولاذي قوي ومقاوم.","تشغيل هادئ جداً مع نظام تشحيم داخلي بليثيوم عالي الجودة لحماية التروس من الأكسدة.","مزود بنظام أمان مضاد للسحق (Anti-squashing) وخاصية تبطين الحركة عند الأطراف.","إصدار 24V يدعم تركيب بطارية احتياطية للعمل أثناء انقطاع الكهرباء وتصل دورة تشغيله إلى 90%."],
+                table: [{ param: "الموديل والإصدار", value: "PM1-SC 230V | PM1-SC 24V" },{ param: "جهد التغذية", value: "230VAC (إصدار 230) | 24VCC (إصدار 24)" },{ param: "أقصى وزن للدفة", value: "200 KG" },{ param: "أقصى طول للدفة", value: "3 MT" },{ param: "قوة الدفع (Thrust)", value: "1500 N" },{ param: "دورة الاستخدام", value: "50% لـ 230V | 90% لـ 24V" },{ param: "درجة الحماية الخارجية", value: "IP55" }]
+            },
+            8: {
+                title: "مطور أبواب رول ACM ROLL (محرك فردي - صناعة إيطالية)",
+                features: ["مصمم هندسيًا للأبواب السحاب الحصيرة الفردية للمحلات والمخازن المتوسطة.","تصميم ذكي وجديد يتيح التركيب السريع والمباشر حتى على الأبواب الحالية دون تعديلات معقدة.","يحتوي على آلية تحرير ميكانيكية يدوية (Manual Release) لفتح الباب بسهولة فائقة عند انقطاع الكهرباء.","مفاتيح حد ميكانيكية مدمجة (Mechanical limit switch) سهلة الضبط للتحكم في مدى الارتفاع والانخفاض."],
+                table: [
+                    { param: "جهد التغذية (Power Supply)", value: "230 Vac" },
+                    { param: "قوة الرفع (Lifting Force)", value: "إصدار ROLL 200 (150 KG) | إصدار ROLL 240 (170 KG)" },
+                    { param: "المكثف (Condenser)", value: "إصدار ROLL 200 (16 UF) | إصدار ROLL 240 (20 UF)" },
+                    { param: "معدل الاستهلاك", value: "2A إلى 2.8A" },
+                    { param: "القدرة المستهلكة", value: "400W إلى 600W" },
+                    { param: "سرعة الدوران (RPM)", value: "8 إلى 9 دورات في الدقيقة" },
+                    { param: "وزن المحرك الصافي", value: "8 KG إلى 9 KG" },
+                    { param: "ظروف التشغيل البيئية", value: "-20°C لغاية +85°C" }
+                ]
+            },
+            9: {
+                title: "مطور أبواب رول ACM ROLL - 2M (محرك مزدوج جبار - صناعة إيطالية)",
+                features: ["محرك ثنائي مزدوج فائق القوة والتحمل مصمم خصيصاً للمستودعات الضخمة والأبواب العريضة جداً.","أداء فائق الفعالية والموثوقية، تشغيل صامت تماماً وانسيابي مريح.","آلية تحرير وفتح يدوي ميكانيكي سلسة للاستخدام الاضطراري بكل أمان."],
+                table: [
+                    { param: "جهد التغذية (Power Supply)", value: "230 Vac" },
+                    { param: "قوة الرفع القصوى (Lifting Force)", value: "300 KG (قوة سحب جبارة للأبواب الكبيرة)" },
+                    { param: "المكثف (Condenser)", value: "إصدار ROLL 200-2M (35 UF) | إصدار ROLL 240-2M (40 UF)" },
+                    { param: "معدل الاستهلاك", value: "محرك مزدوج 2 × 2.8A" },
+                    { param: "القدرة المستهلكة", value: "محرك مزدوج 2 × 600W" },
+                    { param: "سرعة الدوران (RPM)", value: "8 دورات في الدقيقة ثابتة ومستقرة" }
+                ]
+            },
+            10: {
+                title: "حاجز بوابات مواقف السيارات الذكي BS-206",
+                features: ["يتميز باستمرارية تشغيل متواصلة وكفاءة عالية جداً دون التعرض لارتفاع حرارة المحرك.","مزود بآلية تعشيق وفصل ذكية، مما يسهل عملية الرفع والخفض اليدوي للعصا بسلاسة فائقة عند انقطاع التيار الكهربائي.","مصمم بمكونات ميكانيكية مقاومة ومصقولة للعمل بكفاءة تامة وتلقائية في أقسى الأجواء والطقس البارد جداً."],
+                table: [
+                    { param: "جهد التغذية (Power supply)", value: "220VAC 50Hz / 110VAC 60Hz" },
+                    { param: "أقصى طول للسهم (Max length of Boom)", value: "6 أمتار (6M)" },
+                    { param: "زمن الفتح والإغلاق (Time of Up/Down)", value: "1.6 ثانية (لأطوال 1-2M) | 4 ثوانٍ (لأطوال 3-4M) | 6 ثوانٍ (لأطوال 5-6M)" },
+                    { param: "بيئة وظروف العمل (Working environment)", value: "من -20°C لغاية +50°C" },
+                    { param: "درجة الحماية الخارجية (Protection class)", value: "IP55" }
+                ]
+            },
+            11: {
+                title: "حاجز المواقف الإلكتروني المتطور المزود بإضاءة LED",
+                features: ["صندوق الحاجز والسهم كلاهما مزودان بأشرطة إضاءة LED مدمجة تضيء باللونين الأحمر والأخضر لضمان أعلى مستويات التنبيه البصري والأمان ليلاً ونهاراً.","محرك كهربائي ذو كفاءة استثنائية يضمن التشغيل المستمر والمتواصل دون أي مشاكل لارتفاع الحرارة."],
+                table: [
+                    { param: "جهد التغذية (Power supply)", value: "220VAC 50Hz / 110VAC 60Hz" },
+                    { param: "أقصى طول للسهم (Max length of Boom)", value: "5 أمتار (5M)" },
+                    { param: "زمن الفتح والإغلاق (Time of Up/Down)", value: "1.5 ثانية (لأطوال 1-2M) | 3 ثوانٍ (لأطوال 3-4M) | 6 ثوانٍ (لأطوال 5-6M)" },
+                    { param: "بيئة وظروف العمل (Working environment)", value: "من -40°C لغاية +50°C" },
+                    { param: "درجة الحماية الخارجية (Protection class)", value: "IP55" }
+                ]
+            },
+            12: {
+                title: "محسوم حاجز صغير ذكي ومدمج (BGB-MINI) - 2 متر",
+                features: [
+                    "تصميم مدمج (Compact) وخاص مخصص لمداخل الدراجات ومواقف المباني والمناطق ذات المساحة المحدودة للغاية.",
+                    "يعمل بمحرك متطور (24V DC Brushless motor) يضمن الكفاءة ميكانيكية العالية والعمر الافتراضي الطويل.",
+                    "هيكل خارجي صلب ومتين جداً مطلي لمقاومة الصدأ والعوامل الجوية المختلفة الصعبة.",
+                    "مزود بعيون سحرية إيطالية للحماية واللوحة مهيأة ومجهزة بالكامل للإضاءة المرورية التنبهية (أحمر / أخضر).",
+                    "سهل الدمج والربط التام مع كافة أنظمة التحكم في الدخول مثل قارئ الكروت الذكية (RFID)، البلوتوث، أو نظام قراءة لوحات السيارات الرقمية (LPR).",
+                    "يشتمل على آلية ميكانيكية لرفع الذراع يدوياً بكل سهولة وسلاسة فائقة عند انقطاع التيار الكهربائي مع ذاكرة مدمجة لاستعادة الموقع تلقائياً."
+                ],
+                table: [
+                    { param: "الموديل (Model)", value: "BGB-MINI / Special 2M" },
+                    { param: "نوع المحرك (Motor Type)", value: "24V DC Brushless Motor" },
+                    { param: "طول الذراع (Boom Length)", value: "2 متر ثابت ومحدد (2 MT)" },
+                    { param: "أبعاد الحاجز (ارتفاع × عرض)", value: "ارتفاع 1.6 متر | عرض صندوق التحكم 10 سم" },
+                    { param: "زمن الفتح والإغلاق (Opening Time)", value: "سريع وخاطف من 3 إلى 5 ثوانٍ فقط (بزاوية 90 درجة)" },
+                    { param: "المشتملات المرفقة", value: "2 ريموت تحكم عن بعد + قاعدة تثبيت صلبة + ذراع 2 متر + عيون سحرية إيطالية" },
+                    { param: "الكفالة والضمان", value: "شامل التركيب وكفالة فنية شاملة لمدة سنة كاملة" }
+                ]
+            },
+            13: {
+                title: "قفل حجز المواقف الشخصية الميكانيكي اليدوي",
+                features: ["مصنوع من الحديد المقوى المقاوم للقص والصدمات لتوفير حماية قصوى.", "شريط فسفوري عاكس عالي الجودة لتسهيل الرؤية الليلية وتفادي الاصطدام به.", "يقفل بمفتاح نحاسي ميكانيكي مدمج مع غطاء لحمايته من مياه الأمطار والأتربة.", "سهل التثبيت على كافة الأرضيات الخرسانية والإسفلتية."],
+                table: [{ param: "نوع القفل", value: "يدوي بمفتاح ميكانيكي (Manual)" }, { param: "الخامة الأساسية", value: "حديد صلب عالي المقاومة" }, { param: "الارتفاع عند الفتح", value: "حوالي 40 سم" }, { param: "الملحقات", value: "3 مفاتيح أصلية + مسامير تثبيت خرسانية ثقيلة" }]
+            },
+            14: {
+                title: "مصد عجلات السيارات المطاطي للمواقف",
+                features: ["مصنوع من مطاط مرن وعالي الكثافة يتحمل أوزان الشاحنات والسيارات بدون تشوه.", "مزود بشرائط صفراء عاكسة ومدمجة بالحرارة لرؤية ليلية فائقة وواضحة.", "يمنع تضرر الهياكل الخلفية والأمامية للسيارات والجدران في المواقف المغلقة والافتراضية.", "مقاوم ممتاز للأشعة فوق البنفسجية والرطوبة وظروف الطقس الحارة."],
+                table: [{ param: "المادة المصنعة", value: "مطاط طبيعي وصناعي عالي الكثافة (Heavy Duty Rubber)" }, { param: "الأبعاد القياسية", value: "طول 55 سم / 165 سم (حسب الطلب)" }, { param: "طريقة التثبيت", value: "مسامير وغلافي تثبيت أرضي شديد التحمل" }, { param: "مقاومة البيئة", value: "مقاوم للزيوت والحرارة العالية" }]
+            },
+            15: {
+                title: "أعمدة الحماية والمصدات الحديدية الدائرية الثابتة",
+                features: ["تستخدم كحواجز أمان أمام المحلات التجارية، الواجهات الزجاجية والمباني السكنية.", "مطلي بطبقة بودرة حرارية (Powder Coating) لحمايته من الصدأ والتآكل نتيجة الرطوبة.", "يحتوي على شريط فسفوري عاكس في الأعلى لتحديد المسارات بدقة ليلاً."],
+                table: [{ param: "الشكل الهيكلي", value: "أسطواني دائري (Round Bollard)" }, { param: "القطر والارتفاع", value: "ارتفاع 75 سم / قطر 4 بوصة (إصدار قياسي)" }, { param: "نوع التثبيت", value: "تثبيت سطحي بمسامير عبر قاعدة رباعية صلبة" }]
+            },
+            16: {
+                title: "قفل حجز المواقف الذكي الإلكتروني بالريموت",
+                features: ["يمنع وقوف أي سيارة أخرى في موقفك الخاص عبر التحكم به عن بُعد من مسافة تصل لـ 20 متراً.", "مزود بحساس ذكي يُطلق إنذاراً صوتياً صاخباً بقوة 100dB في حال محاولة دفعه أو الوقوف فوقه عنوة.", "مقاوم تام للماء والأمطار بمعيار IP67 ليتحمل التركيب في المواقف الخارجية المكشوفة.", "يعمل ببطاريات جافة تدوم لفترات طويلة جداً (تصل حتى 6 أشهر) مع تنبيه ذكي عند انخفاض الطاقة."],
+                table: [{ param: "نوع التحكم", value: "ريموت كنترول لاسلكي (تلقائي بالكامل)" }, { param: "مصدر الطاقة", value: "بطاريات قلوية مقاس D أو قابلة للشحن" }, { param: "زمن الارتفاع والانخفاض", value: "من 4 إلى 5 ثوانٍ" }, { param: "درجة حماية الغلاف", value: "IP67 (مقاوم للغرق والأمطار)" }, { param: "مقاومة الضغط والدهس", value: "يتحمل ضغط مباشر حتى 2 طن" }]
+            },
+            17: {
+                title: "عمود حماية مربع فسفوري عالي الوضوح",
+                features: ["هيكل مربع مميز يعطي ثباتاً أكبر ورؤية بصرية واضحة للسائقين من مسافات بعيدة.", "مخطط بالكامل بشرائط عاكسة (أصفر وأسود) تضمن التنبيه العالي في الأماكن المظلمة بالمواقف السفلية.", "مثالي لتنظيم مسارات المداخل والمخارج وحماية زوايا الحوائط الخرسانية."],
+                table: [{ param: "الشكل الهيكلي", value: "مربع الزوايا (Square Safety Bollard)" }, { param: "الخامة", value: "فولاذ صلب ومطلي" }, { param: "نوع القاعدة", value: "قاعدة تثبيت مدمجة رباعية الفتحات للمسامير الجافة" }]
+            },
+            18: {
+                title: "نظام التحكم الخلوي الذكي WiBee من شركة PAL (سعة 3 مستخدمين)",
+                features: [
+                    "جهاز تحكم ذكي للهواتف المحمولة لفتح البوابات والحواجز الكهربائية والمحاسيم السحابية.",
+                    "إصدار محدود واقتصادي يدعم إدارة ما يصل إلى 3 مستخدمين فقط كحد أقصى بنظام (الاشتراك السنوي).",
+                    "إمكانية فتح البوابة من أي مكان في العالم باستخدام تطبيق المحمول، الاتصال الهاتفي المباشر، أو المساعدات الصوتية الذكية (Siri / Google Assistant).",
+                    "تحكم متقدم بصلاحيات المواقع: إمكانية ضبط خيار الفتح من أي مكان أو قصر الفتح فقط على الأماكن القريبة لكل مستخدم.",
+                    "تنبيهات وإشعارات فورية عبر التطبيق والبريد الإلكتروني حول أي تغييرات في حالة البوابة (مفتوح/مغلق).",
+                    "لوحة إدارة متكاملة لمشاهدة تقارير وسجل العمليات الأخيرة واستيراد وتصدير بيانات المستخدمين عبر ملفات إكسل (Excel) لعمل نسخة احتياطية واستعادتها بسهولة.",
+                    "يدعم واجهة برمجة التطبيقات الذكية (API) للربط مع الأنظمة الخارجية."
+                ],
+                table: [
+                    { param: "السعة الاستيعابية للمستخدمين", value: "لغاية 3 مستخدمين كحد أقصى" },
+                    { param: "نوع خطة التشغيل", value: "خطة اشتراك سنوي متكامل" },
+                    { param: "تقنيات الإنترنت والشبكة", value: "دعم كامل لشبكات الجيل الرابع والخامس (4G / 5G)" },
+                    { param: "جهد التشغيل الكهريائي", value: "12-24 فولت تيار مستمر (12-24V DC)" },
+                    { param: "الأبعاد والحجم المادي للمنتج", value: "حجم مغير ومدمج للغاية: 50 × 80 مم" }
+                ]
+            },
+            19: {
+                title: "نظام التحكم الخلوي الذكي SPIDER - 50 من شركة PAL (سعة 50 مستخدم)",
+                features: [
+                    "جهاز تحكم ذكي للهواتف المحمولة لفتح البوابات والحواجز الكهربائية والمحاسيم السحابية.",
+                    "يدعم النظام إدارة وسعة ما يصل إلى 50 مستخدماً معاً بنظام (الاشتراك السنوي) المميز.",
+                    "إمكانية فتح البوابة من أي مكان في العالم باستخدام تطبيق المحمول، الاتصال الهاتفي المباشر، أو المساعدات الصوتية الذكية (Siri / Google Assistant).",
+                    "تحكم متقدم بصلاحيات المواقع: إمكانية ضبط خيار الفتح من أي مكان أو قصر الفتح فقط على الأماكن القريبة لكل مستخدم.",
+                    "تنبيهات وإشعارات فورية عبر التطبيق والبريد الإلكتروني حول أي تغييرات في حالة البوابة (مفتوح/مغلق).",
+                    "لوحة إدارة متكاملة لمشاهدة تقارير وسجل العمليات الأخيرة واستيراد وتصدير بيانات المستخدمين عبر ملفات إكسل (Excel) لعمل نسخة احتياطية واستعادتها بسهولة.",
+                    "يدعم واجهة برمجة التطبيقات الذكية (API) للربط مع الأنظمة الخارجية."
+                ],
+                table: [
+                    { param: "السعة الاستيعابية للمستخدمين", value: "لغاية 50 مستخدماً كحد أقصى" },
+                    { param: "نوع خطة التشغيل", value: "خطة اشتراك سنوي متكامل" },
+                    { param: "تقنيات الإنترنت والشبكة", value: "دعم كامل لشبكات الجيل الرابع والخامس (4G / 5G)" },
+                    { param: "جهد التشغيل الكهريائي", value: "12-24 فولت تيار مستمر (12-24V DC)" },
+                    { param: "الأبعاد والحجم المادي للمنتج", value: "حجم مغير ومدمج للغاية: 50 × 80 مم" }
+                ]
+            },
+            20: {
+                title: "نظام إدارة البوابات السحابي المتقدم SPIDER - i من شركة PAL (سعة مفتوحة)",
+                features: [
+                    "جهاز تحكم ذكي للهواتف المحمولة لفتح البوابات والحواجز الكهربائية والمحاسيم السحابية.",
+                    "النسخة الاحترافية الكبرى التي تدعم سعة مستخدمين مفتوحة وغير محدودة (عدد مستخدمين مفتوح) باشتراك سنوي.",
+                    "إمكانية فتح البوابة من أي مكان في العالم باستخدام تطبيق المحمول، الاتصال الهاتفي المباشر، أو المساعدات الصوتية الذكية (Siri / Google Assistant).",
+                    "تحكم متقدم بصلاحيات المواقع: إمكانية ضبط خيار الفتح من أي مكان أو قصر الفتح فقط على الأماكن القريبة لكل مستخدم.",
+                    "تنبيهات وإشعارات فورية عبر التطبيق والبريد الإلكتروني حول أي تغييرات في حالة البوابة (مفتوح/مغلق).",
+                    "لوحة إدارة متكاملة لمشاهدة تقارير وسجل العمليات الأخيرة واستيراد وتصدير بيانات المستخدمين عبر ملفات إكسل (Excel) لعمل نسخة احتياطية واستعادتها بسهولة.",
+                    "يدعم واجهة برمجة التطبيقات الذكية (API) للربط التام مع كافة الأنظمة البرمجية وأنظمة الأمان الخارجية."
+                ],
+                table: [
+                    { param: "السعة الاستيعابية للمستخدمين", value: "سعة مفتوحة تماماً وغير محدودة (Unlimited Users)" },
+                    { param: "نوع خطة التشغيل", value: "خطة اشتراك سنوي متكامل للمشاريع الكبيرة" },
+                    { param: "تقنيات الإنترنت والشبكة", value: "دعم كامل لشبكات الجيل الرابع والخامس (4G / 5G)" },
+                    { param: "جهد التشغيل الكهريائي", value: "12-24 فولت تيار مستمر (12-24V DC)" },
+                    { param: "الأبعاد والحجم المادي للمنتج", value: "حجم مغير ومدمج للغاية: 50 × 80 مم" }
+                ]
+            },
+            21: {
+                title: "القفل الكهربائي العمودي الذكي VDS-VL (صناعة إيطالية)",
+                features: [
+                    "قفل كهربائي احترافي مصمم خصيصاً للتركيب العمودي لزيادة أمان وثبات الأبواب الأوتوماتيكية المزدوجة والمفردة.",
+                    "يمنع فتح البوابات بالقوة أو كسر الجكات الذراعية في الأوقات التي تهب فيها رياح شديدة القوة.",
+                    "مصنوع من خامات معدنية صلبة فائقة التحمل ومقاومة للقص والكسر المتعمد.",
+                    "يأتي طاقم كامل متكامل مع أسطوانة ميكانيكية وعدد 3 مفاتيح أصلية للاستخدام اليدوي الطارئ."
+                ],
+                table: [
+                    { param: "كود المنتج الفني (Code)", value: "167/V" },
+                    { param: "الموديل المعتمد (Model)", value: "VDS-VL" },
+                    { param: "جهد التشغيل (Voltage)", value: "12V AC/DC النبضي الموفر" },
+                    { param: "عدد المفاتيح المرفقة", value: "3 مفاتيح ميكانيكية صلبة" },
+                    { param: "بلد المنشأ والجودة", value: "صناعة إيطالية نخب أول 100%" }
+                ]
+            },
+            22: {
+                title: "قفل كهربائي مركزي أفقي متكامل ELT / ELC (صناعة إيطالية)",
+                features: [
+                    "قفل كهربائي أفقي متكامل مخصص للتثبيت المركزي للبوابات التي تفتح باتجاه اليمين أو اليسار.",
+                    "يتضمن اسطوانة قفل نحاسية خارجية مدمجة مع زر ضغط ميكانيكي داخلي مريح للفتح السريع بدون ريموت من الداخل.",
+                    "هيكل خارجي صلب مطلي ببودرة مقاومة للصدأ والتآكل وعوامل الطقس الخارجية المباشرة المتقلبة."
+                ],
+                table: [
+                    { param: "كود المنتج (Code)", value: "167 (إصدار ELT) | 167/E (إصدار ELC)" },
+                    { param: "الموديل (Model)", value: "ELT / ELC Complete Central" },
+                    { param: "جهد ونبضة التشغيل", value: "12V تيار مستمر/متردد" },
+                    { param: "المشتملات الأساسية", value: "زر ضغط مدمج داخلي + 3 مفاتيح أصلية" },
+                    { param: "بلد المنشأ", value: "صناعة إيطالية متطورة" }
+                ]
+            },
+            23: {
+                title: "قفل أوتوماتيكي مسطح مدمج عالي الكفاءة (Booster Type)",
+                features: [
+                    "قفل كهربائي مسطح يتميز بأبعاده الصغيرة والمدمجة لسهولة مواءمته وتثبيته على حواف وإطارات الأبواب الضيقة.",
+                    "متوافق ومجهز تماماً للربط مع كروت زيادة جودة ودفع النبضة الكهربائية الذكية (Booster Plus) لضمان الفتح اللحظي الاستجابة.",
+                    "آلية ميكانيكية داخلية مصممة ومصقولة بعناية لتعمل دون أي ضوضاء أو توقف مفاجئ."
+                ],
+                table: [
+                    { param: "الموديل والنوع", value: "Drop/Flat Electric Lock System" },
+                    { param: "خيارات الفولتية المدعومة", value: "متوفر بإصدارات: 12V | 24V | 230V" },
+                    { param: "التوافقية البرمجية والميكانيكية", value: "يدعم كرت الـ Booster و ميكروسويتش التنبيه المباشر" },
+                    { param: "درجة تحمل القفل الخارجي", value: "IP44 / IP54" }
+                ]
+            },
+            24: {
+                title: "عيون سحرية حائطية للحماية TECH2 (صناعة إيطالية)",
+                features: ["زوج من العيون السحرية الحائطية لحماية البوابات والأبواب الأوتوماتيكية.", "نظام كشف يعمل بالأشعة تحت الحمراء لضمان التوقف الفوري عند وجود عائق.", "سهلة التركيب على الحائط مباشرة مع تغذية كهربائية موحدة."],
+                table: [{ param: "الكود", value: "12/C" }, { param: "الموديل", value: "TECH2" }, { param: "مدى الكشف", value: "15 متر" }, { param: "نوع التلامس", value: "NO/NC" }, { param: "جهد التغذية", value: "12/24V" }]
+            },
+            25: {
+                title: "عيون سحرية مدرعة مع لمبة فلاش FL (صناعة إيطالية)",
+                features: ["زوج من العيون السحرية القابلة للتعديل بزاوية 180 درجة.", "مزودة بلمبة فلاش تحذيرية مدمجة لإشارة إضافية عند الكشف.", "تركيب حائطي مرن يناسب مختلف أنواع البوابات."],
+                table: [{ param: "الكود", value: "12/FOTO-LAMP" }, { param: "الموديل", value: "FL" }, { param: "مدى الكشف", value: "12 متر" }, { param: "جهد التغذية", value: "12/24V" }]
+            },
+            26: {
+                title: "مجموعة عاكسات وأغطية حماية العيون السحرية",
+                features: ["مرآة عاكسة بمدى 12 متر لأنظمة العين السحرية أحادية الاتجاه.", "كاتاديوتر مربع بأبعاد 100×100 مم للاستخدام مع أنظمة الحماية.", "أغطية حماية سوداء ضد الأمطار والصدمات لحماية العيون السحرية.", "قطعة مقاومة للتكاثف مخصصة للعاكس الدائري بقطر 82 مم."],
+                table: [
+                    { param: "مرآة عاكسة (RP25 - FTCS)", value: "مدى 12 متر - €137.00" },
+                    { param: "كاتاديوتر مربع (FTCS)", value: "100×100 مم - €49.00" },
+                    { param: "غطاء حماية من الأمطار", value: "ضد الصدمات والانعكاسات - €16.00" },
+                    { param: "قطعة مضادة للتكاثف", value: "لعاكس دائري 82 مم - €8.00" }
+                ]
+            },
+            27: {
+                title: "لمبة إشارة فلاش LED واف WAVE LED (صناعة إيطالية)",
+                features: ["لمبة إشارة وميض LED عالية الوضوح لتنبيه حالة البوابة.", "تدعم عدة أنماط وميض قابلة للاختيار حسب الحاجة.", "تأتي مع قاعدة تثبيت حائطية خاصة (BASE WAVE)."],
+                table: [{ param: "الكود", value: "23/8" }, { param: "الموديل", value: "WAVE LED" }, { param: "جهد التغذية", value: "12/24/230V" }, { param: "قاعدة التثبيت", value: "23/4 - BASE WAVE (تُطلب منفصلة)" }]
+            },
+            44: {
+    title: "موتور رفع الأبواب الأمريكية والسقيفة (Garage Door Opener) بقوة 1000N / 1200N",
+    features: [
+        "متوفر بقوتين مختلفتين (1000N و 1200N) ليناسب الأبواب المتوسطة والضخمة بكل كفاءة.",
+        "مجموعة كاملة متكاملة تشمل سكة الجنزير (Chain Rail) القوية لضمان حركة سلسة وعمر تشغيلي مديد.",
+        "يأتي مع ريموتات تحكم ثنائية (2 Remotes) مبرمجة وجاهزة للاستخدام الفوري لفتح وإغلاق الباب عن بعد.",
+        "شاشة رقمية مدمجة على الموتور لتسهيل عملية البرمجة وضبط حدود الحركة العلوية والسفلية."
+    ],
+    table: [
+        { param: "نوع المنتج", value: "موتور رفع كراج سقيفة (Sectional Garage Door Opener)" },
+        { param: "قوة الدفع/الرفع", value: "1000N (نيوتن) أو 1200N (نيوتن)" },
+        { param: "الملحقات المرفقة", value: "سكة جنزير حديد + 2 ريموت كنترول + طقم زوايا التركيب" }
+    ]
+},
+47: {
+                title: "مطور الدفات الذراعي Titan 300 - إيطالي (للأبواب الصغيرة)",
+                features: [
+                    "مخصص للأبواب والدفات الصغيرة والمزدوجة ذات الأوزان الخفيفة.",
+                    "تصميم مدمج وذراع أقصر يمنح حركة انسيابية ممتازة دون إشغال مساحة كبيرة.",
+                    "صناعة إيطالية أصلية من ماركة (Titan / الاكسجين) تضمن هدوءاً تاماً وعمراً تشغيلياً طويلاً.",
+                    "نظام أمان متكامل يشمل عيون سحرية لحماية المارة والسيارات أثناء الحركة."
+                ],
+                table: [
+                    { param: "الملاءمة وهيكل الباب", value: "مناسب للفتحات والدفات الصغيرة والمزدوجة" },
+                    { param: "بلد المنشأ والماركة", value: "إيطالي النخب الأول (Titan / الأكسجين)" },
+                    { param: "مشتملات النظام المتكامل", value: "2 ذراع محرك + عيون سحرية + لوحة تحكم ذكية + 2 ريموت + مصباح إشارة" },
+                    { param: "الكفالة والضمان", value: "كفالة شاملة لمدة سنة كاملة" }
+                ]
+            },
+            5: {
+    title: "لوحة تحكم ذكية VDS AT7070 (إيطالي 24V)",
+    features: [
+        "لوحة تحكم ذكية إيطالية أصلية مصممة بأعلى معايير الجودة للعمل الشاق والمستمر.",
+        "مثالية للأبواب المقطعية (Sectional) وأبواب الموازنة ذات الوزن المعاكس (Counterweight doors).",
+        "مزودة بمستقبل راديو مدمج فائق الحساسية يدعم ميزة التعلم الذاتي السريع لبرمجة الريموتات بسهولة.",
+        "تدعم التشفير المتغير والآمن (Rolling Code) لمنع أي محاولات لنسخ الإشارة أو اختراق النظام."
+    ],
+    table: [
+        { param: "الموديل والنوع", value: "VDS AT7070 Control Board" },
+        { param: "بلد المنشأ والماركة", value: "إيطالي أصلي (VDS)" },
+        { param: "خيارات الفولتية المدعومة", value: "24VCC (تيار مستمر)" },
+        { param: "أنظمة التشفير المتوافقة", value: "Rolling-code (تشفير متغير آمن)" },
+        { param: "التحكم والإضاءة الإضافية", value: "مخرج مخصص لإضاءة ترحيبية LED (Courtesy Light)" }
+    ]
+},
+6: {
+    title: "لوحة تحكم ذكية VDS EURO 230 M1 (إيطالي 230V)",
+    features: [
+        "لوحة تحكم إيطالية احترافية متكاملة مصممة للعمل مع المحركات التي تتطلب طاقة 230 فولت.",
+        "متوافقة وشاملة لتشغيل الأبواب السحابة الكبيرة (Sliding Gates)، الحواجز والمصدات الأمنية (Barriers)، وبوابات الوزن المعاكس.",
+        "تدعم ميزتي (إبطاء السرعة) لتفادي الصدمات والارتطام، و(مدخل عبور المشاة) لفتح جزئي موفر للطاقة.",
+        "لوحة مرنة تتيح التبديل السهل بين التشفير المتغير الآمن والتشفير الثابت بضغطة زر."
+    ],
+    table: [
+        { param: "الموديل والنوع", value: "VDS EURO 230 M1 (E102)" },
+        { param: "بلد المنشأ والماركة", value: "إيطالي أصلي (VDS)" },
+        { param: "خيارات الفولتية المدعومة", value: "230VAC (تيار متردد)" },
+        { param: "أنظمة التشفير المتوافقة", value: "Rolling-code & fix code (قابل للتعديل عبر مفتاح خيارات)" },
+        { param: "التحكم والوظائف الميكانيكية", value: "إبطاء السرعة (Slowing down) + مدخل مخصص لعبور المشاة (Pedestrian)" },
+        { param: "نظام التوجيه الذاتي", value: "مفتاح حد كهربائي مدمج (Electric Limit Switch)" }
+    ]
+},
+            
+ 
+           };
+ 
+        function openDetails(motorNum) {
+            const data = catalogDatabase[motorNum];
+            if (!data) return;
+ 
+            let htmlContent = `<h3 class="modal-title">${data.title}</h3>`;
+            htmlContent += `<h4>المميزات والوصف الميكانيكي:</h4><ul class="modal-features-list">`;
+            data.features.forEach(feat => { htmlContent += `<li>${feat}</li>`; });
+            htmlContent += `</ul>`;
+ 
+            htmlContent += `<h4>الجدول الفني والمواصفات:</h4>`;
+            htmlContent += `<div class="table-responsive"><table class="tech-table"><thead><tr><th>المواصفة الفنية</th><th>القيمة والقدرة</th></tr></thead><tbody>`;
+            data.table.forEach(row => {
+                htmlContent += `<tr><td><strong>${row.param}</strong></td><td>${row.value}</td></tr>`;
+            });
+            htmlContent += `</tbody></table></div>`;
+ 
+            document.getElementById('modalDataContainer').innerHTML = htmlContent;
+            document.getElementById('techModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+ 
+        function closeDetails() {
+            document.getElementById('techModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    </script>
+</body>
+</html>
+ 
